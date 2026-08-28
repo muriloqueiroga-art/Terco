@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Terço">
+<meta name="theme-color" content="#0D1330">
+<title>Terço Diário</title>
+<style>
+:root{
+  --noite:#0D1330; --lapis:#18224F; --fundo-padres:#111838;
+  --ouro:#C9A227; --ouro-claro:#E6C767; --pergaminho:#F1EADA;
+  --bruma:#B9C0DA; --linha:rgba(201,162,39,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--noite); color:var(--pergaminho);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:18px; line-height:1.62; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:660px;margin:0 auto;padding:0 22px 60px}
+h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
+.eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);font-weight:700}
+.regua{width:64px;height:1px;background:var(--ouro);opacity:.8;margin:16px auto 0;position:relative}
+.regua::after{content:"";position:absolute;left:50%;top:-2.5px;width:6px;height:6px;transform:translateX(-50%) rotate(45deg);background:var(--ouro)}
+
+.capa{text-align:center;padding:34px 0 8px}
+.capa h1{font-size:33px;line-height:1.18;margin-top:10px}
+.capa .sub{margin-top:10px;color:var(--bruma);font-style:italic;font-size:15.5px}
+
+.aviso-topo{margin:26px 0 0;padding:16px 18px;background:var(--fundo-padres);border:1px solid var(--linha);font-size:15.5px;color:var(--bruma)}
+.aviso-topo strong{color:var(--pergaminho)}
+
+#indice{margin:30px 0 10px}
+#indice h2{font-size:20px;text-align:center;margin-bottom:16px}
+#indice ol{list-style:none}
+#indice li{border-top:1px solid var(--linha)}
+#indice li:last-child{border-bottom:1px solid var(--linha)}
+#indice a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:13px 2px;color:var(--pergaminho);text-decoration:none}
+#indice a .dia{font-size:12.5px;color:var(--bruma);font-style:italic;flex-shrink:0}
+
+.coroa{margin-top:44px}
+.coroa-topo{text-align:center;padding:20px 0 4px}
+.coroa-topo h2{font-size:29px;margin-top:8px}
+
+.etapa{background:var(--lapis);border:1px solid var(--linha);padding:26px 22px 22px;margin-top:26px}
+.etapa h3{font-size:26px;text-align:center;margin-bottom:12px}
+
+.mist{background:var(--lapis);border:1px solid var(--linha);padding:28px 22px 24px;margin-top:26px}
+.numeral{font-size:13px;letter-spacing:.3em;color:var(--ouro-claro);text-align:center;font-weight:700}
+.mist h3{font-size:29px;line-height:1.2;text-align:center;margin:12px 0 12px;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.ref{text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C2C9E2;margin-bottom:22px}
+
+.placa{margin-bottom:24px}
+.moldura{background:#0A0E24;border:1px solid var(--linha);min-height:170px;display:flex;align-items:center;justify-content:center}
+.moldura img{width:100%;height:auto;display:block}
+.moldura .aviso{padding:24px 18px;text-align:center;font-size:14.5px;color:var(--bruma);font-style:italic}
+.moldura .passos{display:flex;flex-direction:column;gap:9px;align-items:center;margin-top:14px;font-style:normal}
+.moldura .passo{display:inline-block;font-size:13px;border:1px solid var(--ouro);color:var(--ouro-claro);background:none;font-family:inherit;padding:9px 15px;cursor:pointer;text-decoration:none}
+.legenda{padding:9px 2px 0;font-size:12.5px;color:var(--bruma);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legenda a{color:var(--bruma)}
+.legenda button{background:none;border:1px solid rgba(185,192,218,.35);color:var(--bruma);font-family:inherit;font-size:12px;padding:4px 9px;cursor:pointer;margin-left:6px}
+
+.escritura{font-style:italic;color:#F2D98A;font-size:19.5px;line-height:1.6;border-left:2px solid var(--ouro);padding-left:16px;margin-bottom:22px}
+.corpo p{margin-bottom:15px;color:#F1EADA}
+.corpo p:last-child{margin-bottom:0}
+
+.padres{margin-top:24px;padding:19px 17px;background:var(--fundo-padres);border:1px solid var(--linha)}
+.padres .rotulo{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);margin-bottom:11px}
+.padres p{font-style:italic;line-height:1.58;margin-bottom:8px;color:#E8E1D0}
+.padres cite{display:block;font-style:normal;font-size:13.5px;color:#A8B0CE}
+.padres cite + p{margin-top:14px}
+
+.meta{margin-top:22px;display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.meta div{background:var(--noite);padding:13px 16px}
+.meta .rotulo{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);margin-bottom:5px}
+.meta .valor{font-size:16px}
+
+.voltar-topo{text-align:center;margin-top:24px;font-size:14px}
+.voltar-topo a{color:var(--bruma);text-decoration:none}
+
+.oracoes{margin-top:50px}
+.oracoes > h2{font-size:26px;text-align:center}
+.oracoes .modo{background:var(--fundo-padres);border:1px solid var(--linha);padding:18px;margin:22px 0 8px;font-size:16px;color:#E8E1D0}
+.oracoes .modo li{margin:0 0 7px 18px}
+.oracao{background:var(--lapis);border:1px solid var(--linha);padding:18px;margin-top:14px}
+.oracao h4{font-size:19px;color:var(--ouro-claro);margin-bottom:7px}
+.oracao p{font-size:17.5px;line-height:1.6}
+
+/* ---------- só quando há JavaScript ---------- */
+.contas,.dez-oracoes{display:none}
+.js .so-leitura,.js #indice,.js .aviso-topo,.js #oracoes,.js .coroa-topo{display:none}
+.js .coroa{margin-top:0}
+.js .mist,.js .etapa{display:none}
+.js .mist.ativo,.js .etapa.ativo{display:block}
+.js .contas{display:block;margin-top:28px;text-align:center}
+.js .dez-oracoes{display:block;margin-top:22px}
+
+#controles{display:none}
+.js #controles{display:block}
+.coroas{display:flex;gap:6px;justify-content:center;margin:22px 0 4px;flex-wrap:wrap}
+.coroas button{font-family:inherit;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bruma);background:none;border:1px solid rgba(185,192,218,.3);border-radius:999px;padding:7px 13px;cursor:pointer}
+.coroas button[aria-pressed="true"]{color:var(--noite);background:var(--ouro-claro);border-color:var(--ouro-claro);font-weight:700}
+.dia-linha{text-align:center;color:var(--bruma);font-style:italic;font-size:14.5px;margin-top:12px}
+.trilho{display:flex;align-items:center;justify-content:center;gap:4px;margin:20px 0 4px}
+.trilho button{background:none;border:none;padding:7px 4px;cursor:pointer;line-height:0}
+.trilho button i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(185,192,218,.3)}
+.trilho button.feito i{background:var(--ouro);opacity:.75}
+.trilho button.atual i{background:var(--ouro-claro);transform:scale(1.75);box-shadow:0 0 0 4px rgba(201,162,39,.14)}
+
+.contas .rotulo{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bruma);margin-bottom:12px}
+#coroaSvg{display:block;margin:0 auto;cursor:pointer;touch-action:manipulation}
+#coroaSvg .conta,#coroaSvg .pai{fill:rgba(185,192,218,.22)}
+#coroaSvg .rezada{fill:var(--ouro)}
+#coroaSvg .ativa{fill:var(--ouro-claro)}
+.contas .estado{font-size:15px;color:var(--bruma);margin-top:12px}
+.contas .estado strong{color:var(--pergaminho)}
+.contas .reiniciar{background:none;border:none;color:var(--bruma);font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:8px}
+
+.dez-oracoes summary{list-style:none;cursor:pointer;padding:12px 0;border-top:1px solid var(--linha);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);display:flex;justify-content:space-between}
+.dez-oracoes summary::-webkit-details-marker{display:none}
+.dez-oracoes summary::after{content:"+"}
+.dez-oracoes[open] summary::after{content:"–"}
+
+#nav{display:none;margin-top:24px;gap:11px}
+.js #nav{display:flex}
+#nav button{flex:1;font-family:inherit;font-size:15px;padding:13px 10px;cursor:pointer;border-radius:2px}
+#btnVoltar{background:none;color:var(--bruma);border:1px solid rgba(185,192,218,.3)}
+#btnVoltar:disabled{opacity:.3}
+#btnSeguir{background:var(--ouro);color:var(--noite);border:1px solid var(--ouro);font-weight:700;flex:1.5}
+
+.lupa{position:fixed;inset:0;z-index:20;background:rgba(6,9,24,.96);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+.lupa.aberta{display:flex}
+.lupa img{max-width:100%;max-height:88vh;object-fit:contain}
+.lupa .fechar{position:absolute;top:16px;right:20px;background:none;border:none;color:var(--pergaminho);font-size:30px;cursor:pointer}
+
+@media (max-width:420px){
+  body{font-size:17px}
+  .capa h1{font-size:29px}
+  .mist,.etapa{padding:24px 17px 20px}
+  .mist h3{font-size:26px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  h1,h2,h3,h4{color:#000}
+  .mist,.etapa,.oracao,.padres,.aviso-topo{background:#fff;border:1px solid #999}
+  .escritura{color:#5a4500}
+  .corpo p,.padres p{color:#111}
+  .meta div{background:#fff}
+  .mist{page-break-inside:avoid}
+  #controles,#nav,.contas{display:none!important}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+</head>
+<body>
+<div class="wrap">
+
+<header class="capa">
+  <div class="eyebrow">Santo Rosário</div>
+  <h1>Terço Diário</h1>
+  <p class="sub">Os vinte mistérios, com meditação e comentário dos Padres</p>
+  <div class="regua"></div>
+</header>
+
+<div class="aviso-topo">
+  <strong>Distribuição semanal</strong>, conforme a carta <em>Rosarium Virginis Mariae</em>: segunda e sábado, Gozosos; terça e sexta, Dolorosos; quarta e domingo, Gloriosos; quinta, Luminosos.
+</div>
+
+<div id="controles"></div>
+
+<nav id="indice">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#gozosos"><span>Mistérios Gozosos</span><span class="dia">Segunda-feira e sábado</span></a></li>
+    <li><a href="#luminosos"><span>Mistérios Luminosos</span><span class="dia">Quinta-feira</span></a></li>
+    <li><a href="#dolorosos"><span>Mistérios Dolorosos</span><span class="dia">Terça-feira e sexta-feira</span></a></li>
+    <li><a href="#gloriosos"><span>Mistérios Gloriosos</span><span class="dia">Quarta-feira e domingo</span></a></li>
+    <li><a href="#oracoes"><span>Orações do terço</span><span class="dia">texto integral</span></a></li>
+  </ol>
+</nav>
+
+<section class="etapa" id="abertura">
+  <div class="numeral">ABERTURA</div>
+  <h3>Como começar</h3>
+  <div class="corpo">
+    <p>Sinal da Cruz. Creio. Um Pai-Nosso e três Ave-Marias — pelas virtudes da fé, da esperança e da caridade. Glória ao Pai.</p>
+    <p>Antes de seguir, aquiete-se por um instante e nomeie a intenção de hoje. O terço é oração de repetição: a mente só sossega depois de algum tempo, e é justamente esse sossego que abre espaço para a meditação de cada mistério.</p>
+  </div>
+</section>
+
+
+<section class="coroa" id="gozosos" data-coroa="gozosos">
+  <header class="coroa-topo">
+    <div class="eyebrow">Segunda-feira e sábado</div>
+    <h2>Mistérios Gozosos</h2>
+    <div class="regua"></div>
+  </header>
+  
+<article class="mist" id="gozosos-1" data-coroa="gozosos" data-n="1">
+  <div class="numeral">I MISTÉRIO</div>
+  <h3>A Anunciação do Anjo a Nossa Senhora</h3>
+  <p class="ref">Lucas 1, 26-38</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Fra Angelico - The Annunciation - WGA0455.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0455.jpg?width=900" alt="A Anunciação do Anjo a Nossa Senhora" loading="lazy"></div>
+    <figcaption class="legenda">Fra Angelico, <em>Anunciação</em> (c. 1426) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0455.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Eis aqui a serva do Senhor; faça-se em mim segundo a tua palavra.”</p>
+  <div class="corpo"><p>Deus não irrompe: pergunta. O Onipotente detém-se diante da liberdade de uma jovem de aldeia e espera por uma resposta que poderia não vir. Toda a história da salvação fica suspensa naquele intervalo de silêncio entre a pergunta do anjo e o consentimento de Maria.</p><p>Repare que ela primeiro estranha e pergunta — “como se fará isto?” — e só depois consente. Não é uma obediência cega, é uma obediência lúcida, que quis entender antes de entregar-se. O “faça-se” não é resignação diante do inevitável; é o ato mais livre já praticado por uma criatura.</p><p>Considere quantas decisões o seu dia exige e quão raramente elas nascem desse mesmo silêncio. Peça hoje a graça de decidir a partir de dentro, e não a partir da pressa.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>O nó da desobediência de Eva foi desatado pela obediência de Maria: o que a virgem Eva atou pela incredulidade, a Virgem Maria desatou pela fé.</p><cite>Santo Ireneu, Contra as Heresias III, 22, 4</cite><p>Maria concebeu na mente antes de conceber no ventre.</p><cite>Santo Agostinho, Sermão 215</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Humildade</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gozosos-2" data-coroa="gozosos" data-n="2">
+  <div class="numeral">II MISTÉRIO</div>
+  <h3>A Visitação de Nossa Senhora a Santa Isabel</h3>
+  <p class="ref">Lucas 1, 39-56</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Visitation by Domenico Ghirlandaio.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Visitation%20by%20Domenico%20Ghirlandaio.jpg?width=900" alt="A Visitação de Nossa Senhora a Santa Isabel" loading="lazy"></div>
+    <figcaption class="legenda">Domenico Ghirlandaio, <em>Visitação</em> (1491) · Museu do Louvre, Paris · <a href="https://commons.wikimedia.org/wiki/File:Visitation%20by%20Domenico%20Ghirlandaio.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Maria partiu apressadamente para a região montanhosa.”</p>
+  <div class="corpo"><p>Ela acabara de receber a maior notícia já dada a um ser humano — e o primeiro efeito não foi recolher-se, foi caminhar. Uns cem quilômetros de estrada difícil para servir uma parenta idosa. A graça verdadeira não deixa ninguém sentado.</p><p>É também o primeiro encontro de duas gestações improváveis: a de uma virgem e a de uma estéril. Deus escolhe começar a nova aliança na conversa doméstica de duas mulheres, longe do templo e do poder.</p><p>O Magnificat, que nasce daí, é o cântico mais revolucionário do Evangelho: derruba os poderosos, eleva os humildes, sacia os famintos. Vale rezá-lo devagar hoje, perguntando de que lado dessas inversões a nossa vida costuma estar.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>A graça do Espírito Santo não conhece demoras lentas.</p><cite>Santo Ambrósio, Comentário ao Evangelho de Lucas II, 19</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Caridade fraterna</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gozosos-3" data-coroa="gozosos" data-n="3">
+  <div class="numeral">III MISTÉRIO</div>
+  <h3>O Nascimento de Jesus em Belém</h3>
+  <p class="ref">Lucas 2, 1-20</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Mystic Nativity, Sandro Botticelli.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mystic%20Nativity%2C%20Sandro%20Botticelli.jpg?width=900" alt="O Nascimento de Jesus em Belém" loading="lazy"></div>
+    <figcaption class="legenda">Sandro Botticelli, <em>Natividade Mística</em> (1500) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Mystic%20Nativity%2C%20Sandro%20Botticelli.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Envolveu-o em faixas e reclinou-o numa manjedoura, porque não havia lugar para eles na hospedaria.”</p>
+  <div class="corpo"><p>O Verbo eterno começa a existir entre nós sem poder falar. A onipotência escolhe a forma mais dependente que existe: um recém-nascido, que precisa de tudo e não pode dar nada em troca.</p><p>Repare em quem é convocado: pastores, gente de reputação duvidosa, que dormia ao relento com o rebanho e cujo testemunho nem era aceito em juízo. São eles as primeiras testemunhas. Deus escolhe as testemunhas que o mundo desqualifica.</p><p>A frase de Lucas — não havia lugar — é menos uma queixa de hospedagem do que um diagnóstico. Pergunte-se hoje que lugar concreto, e não apenas sentimental, o senhor tem reservado para Ele.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Reconhece, ó cristão, a tua dignidade; e, feito participante da natureza divina, não voltes à antiga baixeza por uma conduta indigna.</p><cite>São Leão Magno, Sermão 21 sobre o Natal</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Pobreza de espírito e desapego</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gozosos-4" data-coroa="gozosos" data-n="4">
+  <div class="numeral">IV MISTÉRIO</div>
+  <h3>A Apresentação do Menino Jesus no Templo</h3>
+  <p class="ref">Lucas 2, 22-38</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Het loflied van Simeon, Rembrandt van Rijn, 1631, Mauritshuis, The Hague.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Het%20loflied%20van%20Simeon%2C%20Rembrandt%20van%20Rijn%2C%201631%2C%20Mauritshuis%2C%20The%20Hague.jpg?width=900" alt="A Apresentação do Menino Jesus no Templo" loading="lazy"></div>
+    <figcaption class="legenda">Rembrandt, <em>Simeão no Templo</em> (1631) · Mauritshuis, Haia · <a href="https://commons.wikimedia.org/wiki/File:Het%20loflied%20van%20Simeon%2C%20Rembrandt%20van%20Rijn%2C%201631%2C%20Mauritshuis%2C%20The%20Hague.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Agora, Senhor, podes deixar teu servo partir em paz, segundo a tua palavra.”</p>
+  <div class="corpo"><p>Maria e José cumprem a Lei como qualquer casal pobre — a oferta de duas rolinhas era a alternativa prevista para quem não podia pagar um cordeiro. A Sagrada Família submete-se às regras comuns sem invocar privilégio algum.</p><p>E é ali, na rotina de um rito, que dois anciãos reconhecem o que ninguém mais vê. Simeão e Ana passaram a vida esperando; a fidelidade prolongada afinou-lhes o olhar. O reconhecimento é fruto da perseverança, não da sorte.</p><p>No mesmo instante vem a profecia da espada. A alegria e o anúncio da dor chegam juntos, no mesmo abraço. É honesto: seguir a Cristo nunca foi oferecido como isenção de sofrimento.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Enquanto não tiveres Jesus nos braços, não estarás livre para partir.</p><cite>Orígenes, Homilias sobre Lucas 15</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Obediência e pureza de coração</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gozosos-5" data-coroa="gozosos" data-n="5">
+  <div class="numeral">V MISTÉRIO</div>
+  <h3>A Perda e o Encontro do Menino Jesus no Templo</h3>
+  <p class="ref">Lucas 2, 41-52</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Simone Martini - Christ Discovered in the Temple - Google Art Project.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simone%20Martini%20-%20Christ%20Discovered%20in%20the%20Temple%20-%20Google%20Art%20Project.jpg?width=900" alt="A Perda e o Encontro do Menino Jesus no Templo" loading="lazy"></div>
+    <figcaption class="legenda">Simone Martini, <em>Cristo voltando dos doutores</em> (1342) · Walker Art Gallery, Liverpool · <a href="https://commons.wikimedia.org/wiki/File:Simone%20Martini%20-%20Christ%20Discovered%20in%20the%20Temple%20-%20Google%20Art%20Project.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Por que me procuráveis? Não sabíeis que devo ocupar-me das coisas de meu Pai?”</p>
+  <div class="corpo"><p>Três dias de angústia — os mesmos três dias que separarão a Sexta-feira da Páscoa. Maria experimenta antecipadamente a ausência do Filho, e o Evangelho não esconde que ela não compreendeu a resposta que recebeu.</p><p>Aqui está o consolo maior deste mistério: a Mãe de Deus atravessa períodos de escuridão e de incompreensão. Guarda as palavras no coração sem ainda entendê-las. A fé não é a ausência de perguntas; é a fidelidade que continua enquanto a resposta não chega.</p><p>E o encontro se dá no templo, entre os doutores. Quem perdeu o senso de Deus na dispersão só o recupera voltando ao lugar onde Ele se dá — a oração, a Palavra, os sacramentos.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Não se acha Jesus senão no templo. Procura-o ali, e o acharás.</p><cite>Orígenes, Homilias sobre Lucas 18</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Buscar a Deus acima de tudo</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+  <p class="voltar-topo so-leitura"><a href="#indice">↑ voltar ao índice</a></p>
+</section>
+<section class="coroa" id="luminosos" data-coroa="luminosos">
+  <header class="coroa-topo">
+    <div class="eyebrow">Quinta-feira</div>
+    <h2>Mistérios Luminosos</h2>
+    <div class="regua"></div>
+  </header>
+  
+<article class="mist" id="luminosos-1" data-coroa="luminosos" data-n="1">
+  <div class="numeral">I MISTÉRIO</div>
+  <h3>O Batismo de Jesus no Jordão</h3>
+  <p class="ref">Mateus 3, 13-17</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Piero della Francesca - Baptism of Christ - WGA17595.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20Baptism%20of%20Christ%20-%20WGA17595.jpg?width=900" alt="O Batismo de Jesus no Jordão" loading="lazy"></div>
+    <figcaption class="legenda">Piero della Francesca, <em>Batismo de Cristo</em> (c. 1450) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20Baptism%20of%20Christ%20-%20WGA17595.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Este é o meu Filho amado, em quem pus o meu agrado.”</p>
+  <div class="corpo"><p>O único que não precisava de purificação entra na fila dos pecadores. João resiste, e Jesus insiste. É a primeira vez, na vida pública, que Ele se coloca no lugar que não lhe cabia — gesto que se completará na cruz.</p><p>O céu se abre, o Espírito desce, a voz declara a filiação. Repare que a declaração vem antes de qualquer milagre, antes de qualquer pregação. Jesus é chamado de Filho amado sem ainda ter feito nada de público. A identidade precede a obra.</p><p>Isso reordena a vida de quem se acostumou a medir-se pelo que produz. O senhor é amado antes do resultado do dia, e não por causa dele. Renove hoje, com atenção, as promessas do seu próprio batismo.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Não foram as águas que santificaram Cristo; foi Cristo quem santificou as águas.</p><cite>São Máximo de Turim, Sermão sobre a Epifania</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Fidelidade às promessas do Batismo</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="luminosos-2" data-coroa="luminosos" data-n="2">
+  <div class="numeral">II MISTÉRIO</div>
+  <h3>A Autorrevelação de Jesus nas Bodas de Caná</h3>
+  <p class="ref">João 2, 1-12</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Giotto - Scrovegni - -24- - Marriage at Cana.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto%20-%20Scrovegni%20-%20-24-%20-%20Marriage%20at%20Cana.jpg?width=900" alt="A Autorrevelação de Jesus nas Bodas de Caná" loading="lazy"></div>
+    <figcaption class="legenda">Giotto, <em>Bodas de Caná</em> (c. 1305) · Capela Scrovegni, Pádua · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20-%20Scrovegni%20-%20-24-%20-%20Marriage%20at%20Cana.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Fazei tudo o que ele vos disser.”</p>
+  <div class="corpo"><p>O primeiro sinal não acontece num templo nem diante de uma multidão doente: acontece numa festa de casamento que estava prestes a virar vexame social. Deus preocupa-se com a alegria das pessoas e com a honra de uma família modesta.</p><p>Maria percebe a falta antes de todos e não faz exigências — apenas constata: “não têm mais vinho”. É o modelo de toda intercessão: apresentar a necessidade e deixar o modo com Ele.</p><p>As últimas palavras dela registradas no Evangelho são uma instrução dirigida a nós. Tudo o que Maria tem a dizer à Igreja cabe em cinco palavras que apontam para outro.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>O vinho que faltava significava a graça que ainda não fora dada; o Senhor a concede em abundância e melhor que a primeira.</p><cite>São João Crisóstomo, Homilias sobre São João 22</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Confiança na intercessão de Maria</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="luminosos-3" data-coroa="luminosos" data-n="3">
+  <div class="numeral">III MISTÉRIO</div>
+  <h3>O Anúncio do Reino de Deus e o convite à conversão</h3>
+  <p class="ref">Marcos 1, 14-15; Mateus 5, 1-12</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Fra Angelico, Sermon on the Mount, 1446-43; Convent of San Marco, Florence.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%2C%20Sermon%20on%20the%20Mount%2C%201446-43%3B%20Convent%20of%20San%20Marco%2C%20Florence.jpg?width=900" alt="O Anúncio do Reino de Deus e o convite à conversão" loading="lazy"></div>
+    <figcaption class="legenda">Fra Angelico, <em>O Sermão da Montanha</em> (c. 1440) · Convento de San Marco, Florença · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%2C%20Sermon%20on%20the%20Mount%2C%201446-43%3B%20Convent%20of%20San%20Marco%2C%20Florence.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“O tempo se cumpriu e o Reino de Deus está próximo: convertei-vos e crede no Evangelho.”</p>
+  <div class="corpo"><p>Convertei-vos traduz metanoia: mudar a mente, mudar o modo de olhar. Não é apenas corrigir condutas isoladas, é rever o critério pelo qual se julga o que vale a pena.</p><p>E as Bem-aventuranças invertem sistematicamente esse critério. Chamam felizes exatamente aqueles que qualquer avaliação sensata classificaria como perdedores: os pobres, os que choram, os mansos, os perseguidos. É uma reordenação completa do que se entende por vida bem-sucedida.</p><p>Este mistério contém também as parábolas da misericórdia e o perdão dos pecados. Vale perguntar hoje a quem o senhor ainda não perdoou, e em que ponto concreto o Evangelho ainda não foi autorizado a mudar de fato o seu juízo.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>O Sermão da Montanha é a norma perfeita da vida cristã e contém todos os preceitos que formam o cristão.</p><cite>Santo Agostinho, O Sermão do Senhor na Montanha I, 1</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Conversão contínua e misericórdia</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="luminosos-4" data-coroa="luminosos" data-n="4">
+  <div class="numeral">IV MISTÉRIO</div>
+  <h3>A Transfiguração</h3>
+  <p class="ref">Mateus 17, 1-8</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Transfiguration Raphael.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Transfiguration%20Raphael.jpg?width=900" alt="A Transfiguração" loading="lazy"></div>
+    <figcaption class="legenda">Rafael, <em>A Transfiguração</em> (1516-1520) · Pinacoteca Vaticana, Roma · <a href="https://commons.wikimedia.org/wiki/File:Transfiguration%20Raphael.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Seu rosto resplandeceu como o sol e suas vestes tornaram-se brancas como a luz.”</p>
+  <div class="corpo"><p>Jesus leva apenas três discípulos — os mesmos que depois O verão agonizar no Horto. A glória é mostrada de antemão precisamente a quem terá de sustentar o escândalo da cruz. Deus dá a consolação antes da prova, e não depois.</p><p>Pedro quer levantar três tendas e permanecer ali. É o instinto de todo consolo espiritual: fixar-se nele. Mas a nuvem se dissipa e é preciso descer a montanha, porque o monte não é o destino, é o alento para o caminho.</p><p>No fim, restam sozinhos com Jesus. Moisés e Elias desaparecem: a Lei e os Profetas cumpriram sua função de apontar. Fica Ele, e a ordem do Pai — escutai-O.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>A Transfiguração teve por fim principal afastar do coração dos discípulos o escândalo da cruz.</p><cite>São Leão Magno, Sermão 51</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Desejo da santidade</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="luminosos-5" data-coroa="luminosos" data-n="5">
+  <div class="numeral">V MISTÉRIO</div>
+  <h3>A Instituição da Eucaristia</h3>
+  <p class="ref">Mateus 26, 26-29; João 13, 1-15</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Joan de Joanes - The Last Supper - WGA12058.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Joan%20de%20Joanes%20-%20The%20Last%20Supper%20-%20WGA12058.jpg?width=900" alt="A Instituição da Eucaristia" loading="lazy"></div>
+    <figcaption class="legenda">Juan de Juanes, <em>A Última Ceia</em> (c. 1562) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Joan%20de%20Joanes%20-%20The%20Last%20Supper%20-%20WGA12058.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Tomai e comei: isto é o meu corpo, que será entregue por vós.”</p>
+  <div class="corpo"><p>Na mesma noite em que foi traído. A frase de São Paulo situa a Eucaristia exatamente no ponto em que a traição já estava em curso — e Judas estava à mesa. O dom não foi condicionado à fidelidade dos que o recebiam.</p><p>Antes de partir o pão, Ele lava os pés. As duas coisas se explicam mutuamente: o corpo que se dá em alimento é o mesmo que se ajoelha diante dos discípulos. Não há eucaristia sem serviço, nem serviço cristão que não beba dali.</p><p>Meditar este mistério é examinar como o senhor tem chegado à comunhão: com que preparação, com que atenção, com que ação de graças depois. A frequência sem atenção acaba produzindo hábito, e o hábito embota.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Partindo um mesmo pão, que é remédio de imortalidade, antídoto contra a morte e vida em Jesus Cristo para sempre.</p><cite>Santo Inácio de Antioquia, Carta aos Efésios 20, 2</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Amor e reverência eucarística</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+  <p class="voltar-topo so-leitura"><a href="#indice">↑ voltar ao índice</a></p>
+</section>
+<section class="coroa" id="dolorosos" data-coroa="dolorosos">
+  <header class="coroa-topo">
+    <div class="eyebrow">Terça-feira e sexta-feira</div>
+    <h2>Mistérios Dolorosos</h2>
+    <div class="regua"></div>
+  </header>
+  
+<article class="mist" id="dolorosos-1" data-coroa="dolorosos" data-n="1">
+  <div class="numeral">I MISTÉRIO</div>
+  <h3>A Agonia de Jesus no Horto</h3>
+  <p class="ref">Mateus 26, 36-46</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Mantegna, Andrea - Agony in the Garden - National Gallery, London.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mantegna%2C%20Andrea%20-%20Agony%20in%20the%20Garden%20-%20National%20Gallery%2C%20London.jpg?width=900" alt="A Agonia de Jesus no Horto" loading="lazy"></div>
+    <figcaption class="legenda">Andrea Mantegna, <em>A Oração no Horto</em> (c. 1459) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Mantegna%2C%20Andrea%20-%20Agony%20in%20the%20Garden%20-%20National%20Gallery%2C%20London.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Pai, se possível, afasta de mim este cálice. Contudo, não se faça o que eu quero, mas o que tu queres.”</p>
+  <div class="corpo"><p>Aqui Cristo tem medo. O Evangelho usa palavras fortes — começou a entristecer-se e a angustiar-se; a minha alma está triste até a morte. Não há estoicismo nenhum. Ele pede, explicitamente, que aquilo não aconteça.</p><p>É o mistério mais consolador para quem já rezou pedindo um livramento que não veio. A oração de Jesus não foi atendida no que pedia, e foi perfeitamente atendida no que era: o Pai não afastou o cálice, mas enviou um anjo para confortá-Lo.</p><p>E os amigos dormem. Três vezes Ele volta e três vezes os encontra dormindo. A solidão de Cristo começa antes dos algozes: começa entre os seus. Ofereça hoje aquilo que o senhor pediu e não recebeu.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Assumiu a tristeza para consolar os tristes, para que ninguém se julgue reprovado ao sentir-se abatido.</p><cite>Santo Agostinho, Comentário aos Salmos 93</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Contrição e conformidade à vontade de Deus</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="dolorosos-2" data-coroa="dolorosos" data-n="2">
+  <div class="numeral">II MISTÉRIO</div>
+  <h3>A Flagelação</h3>
+  <p class="ref">João 19, 1; Isaías 53, 5</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Piero della Francesca - The Flagellation - WGA17600.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20The%20Flagellation%20-%20WGA17600.jpg?width=900" alt="A Flagelação" loading="lazy"></div>
+    <figcaption class="legenda">Piero della Francesca, <em>A Flagelação de Cristo</em> (c. 1460) · Galeria Nacional das Marcas, Urbino · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20The%20Flagellation%20-%20WGA17600.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Ele foi ferido por causa das nossas transgressões; e por suas chagas fomos curados.”</p>
+  <div class="corpo"><p>Pilatos manda flagelar como medida intermediária — na expectativa de que o espetáculo da carne rasgada bastasse para acalmar a multidão. É a violência aplicada por cálculo, por conveniência política, por quem sabia que ali não havia crime.</p><p>Esse é o mistério do corpo. Numa cultura que trata o corpo ora como ídolo, ora como objeto descartável, aqui ele é o lugar mesmo da redenção — não desprezado, mas oferecido.</p><p>A tradição associa a este mistério a mortificação dos sentidos. Não como desprezo pelo mundo, mas como treino elementar de domínio: quem não consegue governar o próprio olhar e o próprio apetite dificilmente governará algo maior.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Ele suportou os açoites para que nós fôssemos poupados; nada padeceu por si, mas tudo por nós.</p><cite>São Cirilo de Jerusalém, Catequese 13</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Mortificação dos sentidos</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="dolorosos-3" data-coroa="dolorosos" data-n="3">
+  <div class="numeral">III MISTÉRIO</div>
+  <h3>A Coroação de Espinhos</h3>
+  <p class="ref">Mateus 27, 27-31</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Titian - Crowning with Thorns - WGA22845.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Titian%20-%20Crowning%20with%20Thorns%20-%20WGA22845.jpg?width=900" alt="A Coroação de Espinhos" loading="lazy"></div>
+    <figcaption class="legenda">Ticiano, <em>Coroação de Espinhos</em> (c. 1570) · Alte Pinakothek, Munique · <a href="https://commons.wikimedia.org/wiki/File:Titian%20-%20Crowning%20with%20Thorns%20-%20WGA22845.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Tecendo uma coroa de espinhos, puseram-lha sobre a cabeça, e ajoelhavam-se diante dele, escarnecendo.”</p>
+  <div class="corpo"><p>Este é o sofrimento do escárnio, e ele é de outra natureza. Não se trata de dor física apenas: trata-se de ser transformado em piada. A coorte inteira participa da brincadeira — o manto, o caniço, a mesura fingida.</p><p>Cristo é ridicularizado exatamente naquilo que é verdadeiro: chamam-no rei por zombaria, e Ele é rei. A verdade sendo usada como material de deboche.</p><p>Quem exerce alguma autoridade tem neste mistério um espelho severo. Toda autoridade humana é tentada a confundir-se com a coroa que a adorna. A coroa de Cristo é de espinhos, e serve para lembrar que mandar, no Evangelho, é uma forma de servir e de carregar.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Os espinhos que a terra produziu depois do pecado, ele os cingiu à própria cabeça para tirá-los de nós.</p><cite>Da tradição patrística, na leitura de Santo Agostinho sobre o Gênesis</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Humildade e domínio do orgulho</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="dolorosos-4" data-coroa="dolorosos" data-n="4">
+  <div class="numeral">IV MISTÉRIO</div>
+  <h3>Jesus carrega a cruz até o Calvário</h3>
+  <p class="ref">João 19, 17; Lucas 23, 26-31</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="El Greco - Christ Carrying the Cross - WGA10559.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Greco%20-%20Christ%20Carrying%20the%20Cross%20-%20WGA10559.jpg?width=900" alt="Jesus carrega a cruz até o Calvário" loading="lazy"></div>
+    <figcaption class="legenda">El Greco, <em>Cristo abraçando a Cruz</em> (c. 1580) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20Christ%20Carrying%20the%20Cross%20-%20WGA10559.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Levando ele mesmo a sua cruz, saiu para o lugar chamado Calvário.”</p>
+  <div class="corpo"><p>Ele cai, e é levantado. Precisa de Simão de Cirene, que foi obrigado a ajudar e não se ofereceu. A redenção do mundo passa pela colaboração de um homem constrangido — o que devolve esperança a todos os nossos serviços feitos de má vontade.</p><p>No caminho, Ele consola as mulheres que choram por Ele. Mesmo esmagado, continua olhando para fora de si.</p><p>A tradição fixou aqui a virtude da paciência, palavra que vem de padecer: a capacidade de sustentar o peso sem largá-lo e sem azedar. Pense na cruz concreta que o senhor carrega — aquela que não escolheu e não pode devolver — e ofereça o trecho de hoje.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Levava consigo o instrumento do suplício como o vencedor leva o troféu.</p><cite>Santo Agostinho, Tratados sobre o Evangelho de São João 117</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Paciência nas provações</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="dolorosos-5" data-coroa="dolorosos" data-n="5">
+  <div class="numeral">V MISTÉRIO</div>
+  <h3>A Crucifixão e Morte de Jesus</h3>
+  <p class="ref">João 19, 25-30</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Diego Velázquez - Christ on the Cross - WGA24389.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Vel%C3%A1zquez%20-%20Christ%20on%20the%20Cross%20-%20WGA24389.jpg?width=900" alt="A Crucifixão e Morte de Jesus" loading="lazy"></div>
+    <figcaption class="legenda">Diego Velázquez, <em>Cristo Crucificado</em> (c. 1632) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20Christ%20on%20the%20Cross%20-%20WGA24389.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Eis aí o teu filho. Eis aí a tua mãe.” — “Está consumado.”</p>
+  <div class="corpo"><p>Do alto da cruz, com o fôlego contado, Ele gasta parte das últimas palavras para resolver uma questão doméstica: entrega a Mãe ao discípulo e o discípulo à Mãe. A Igreja recebe ali a maternidade de Maria.</p><p>Antes disso, houve o grito do abandono, e depois a entrega serena do espírito. As duas coisas cabem no mesmo homem e na mesma hora. Quem já atravessou um luto sabe que fé e desolação não se excluem.</p><p>Está consumado não significa acabou, mas está levado até o fim. É o único ponto da história em que alguém pôde dizer isso com verdade absoluta. Fique um instante em silêncio diante do Crucificado antes de continuar.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Do lado aberto do Senhor adormecido na cruz brotaram os sacramentos, dos quais se forma a Igreja.</p><cite>Santo Agostinho, Tratados sobre São João 120, 2</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Perseverança final</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+  <p class="voltar-topo so-leitura"><a href="#indice">↑ voltar ao índice</a></p>
+</section>
+<section class="coroa" id="gloriosos" data-coroa="gloriosos">
+  <header class="coroa-topo">
+    <div class="eyebrow">Quarta-feira e domingo</div>
+    <h2>Mistérios Gloriosos</h2>
+    <div class="regua"></div>
+  </header>
+  
+<article class="mist" id="gloriosos-1" data-coroa="gloriosos" data-n="1">
+  <div class="numeral">I MISTÉRIO</div>
+  <h3>A Ressurreição do Senhor</h3>
+  <p class="ref">João 20, 1-18; Marcos 16, 1-8</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Piero della Francesca - Resurrection - WGA17609.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20Resurrection%20-%20WGA17609.jpg?width=900" alt="A Ressurreição do Senhor" loading="lazy"></div>
+    <figcaption class="legenda">Piero della Francesca, <em>A Ressurreição</em> (c. 1463) · Museu Cívico de Sansepolcro · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20Resurrection%20-%20WGA17609.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Por que buscais entre os mortos aquele que está vivo?”</p>
+  <div class="corpo"><p>Ninguém viu o instante. Os Evangelhos narram o antes e o depois — o túmulo lacrado e o túmulo vazio — mas o momento em si permanece fora do alcance de qualquer testemunha. A Ressurreição não é um fato dentro da história comum; é a história comum sendo aberta por fora.</p><p>As primeiras testemunhas são mulheres, cujo depoimento não tinha valor legal na época. Se a Igreja tivesse inventado a história, teria escolhido testemunhas mais convenientes.</p><p>E Maria Madalena só reconhece o Senhor quando Ele a chama pelo nome. O Ressuscitado não é reconhecido pela aparência, mas pela relação. Este é o mistério que sustenta todos os outros: sem ele, como diz São Paulo, a nossa fé seria vã.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Desde que o Salvador ressuscitou seu corpo, a morte já não é temível: tornou-se objeto de escárnio para todos os que creem.</p><cite>Santo Atanásio, A Encarnação do Verbo 27</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Fé</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gloriosos-2" data-coroa="gloriosos" data-n="2">
+  <div class="numeral">II MISTÉRIO</div>
+  <h3>A Ascensão do Senhor</h3>
+  <p class="ref">Atos 1, 6-11</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Giotto - Scrovegni - -38- - Ascension.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto%20-%20Scrovegni%20-%20-38-%20-%20Ascension.jpg?width=900" alt="A Ascensão do Senhor" loading="lazy"></div>
+    <figcaption class="legenda">Giotto, <em>Ascensão</em> (c. 1305) · Capela Scrovegni, Pádua · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20-%20Scrovegni%20-%20-38-%20-%20Ascension.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Homens da Galileia, por que estais aí a olhar para o céu?”</p>
+  <div class="corpo"><p>A pergunta dos anjos é quase uma repreensão. Não é olhando para cima que se responde à Ascensão, é indo. A última cena da vida terrena de Jesus é, na prática, um envio.</p><p>E há aqui algo vertiginoso: Ele sobe levando a humanidade que assumiu. A carne humana entra em Deus. O céu deixa de ser um lugar abstrato e passa a ter um rosto conhecido.</p><p>Cristo se retira da visibilidade justamente para tornar-se acessível em toda parte. A ausência que fica não é vazio: é o espaço que o Espírito virá preencher e que a nossa ação no mundo deve ocupar.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>O que era visível em nosso Redentor passou aos sacramentos.</p><cite>São Leão Magno, Sermão 74 sobre a Ascensão</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Esperança e desejo do céu</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gloriosos-3" data-coroa="gloriosos" data-n="3">
+  <div class="numeral">III MISTÉRIO</div>
+  <h3>A Vinda do Espírito Santo</h3>
+  <p class="ref">Atos 2, 1-13</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="El Greco - The Pentecost - WGA10533.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Greco%20-%20The%20Pentecost%20-%20WGA10533.jpg?width=900" alt="A Vinda do Espírito Santo" loading="lazy"></div>
+    <figcaption class="legenda">El Greco, <em>Pentecostes</em> (c. 1600) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20The%20Pentecost%20-%20WGA10533.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Todos ficaram cheios do Espírito Santo e começaram a falar em outras línguas.”</p>
+  <div class="corpo"><p>Estavam trancados por medo. O Espírito não chega a um grupo corajoso: chega a um grupo apavorado atrás de portas fechadas, e é a chegada que produz a coragem, não o contrário.</p><p>O sinal é o das línguas. Babel havia dispersado a humanidade na incompreensão mútua; Pentecostes não restaura um idioma único, mas dá a cada um ouvir na própria língua. A unidade cristã não apaga as diferenças: atravessa-as.</p><p>Maria está no meio deles, como no Cenáculo desde o início. A mesma que concebeu pelo Espírito acompanha a Igreja que nasce pelo Espírito. Peça hoje, nominalmente, o dom de que mais precisa: sabedoria, conselho, fortaleza, temor de Deus.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Onde está a Igreja, aí está o Espírito de Deus; e onde está o Espírito de Deus, aí está a Igreja e toda a graça.</p><cite>Santo Ireneu, Contra as Heresias III, 24, 1</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Os dons do Espírito Santo</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gloriosos-4" data-coroa="gloriosos" data-n="4">
+  <div class="numeral">IV MISTÉRIO</div>
+  <h3>A Assunção de Nossa Senhora</h3>
+  <p class="ref">Lucas 1, 46-49; Apocalipse 12, 1</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Tizian 041.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tizian%20041.jpg?width=900" alt="A Assunção de Nossa Senhora" loading="lazy"></div>
+    <figcaption class="legenda">Ticiano, <em>Assunção da Virgem</em> (1516-1518) · Basílica dei Frari, Veneza · <a href="https://commons.wikimedia.org/wiki/File:Tizian%20041.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Todas as gerações me chamarão bem-aventurada.”</p>
+  <div class="corpo"><p>Aquilo que esperamos para todos já está cumprido em uma. Maria é a primeira a receber inteiramente o que a Ressurreição de Cristo prometeu ao gênero humano: não uma sobrevivência da alma, mas a pessoa toda, com o corpo, na glória.</p><p>Por isso este mistério é a resposta cristã à morte. Não uma negação nem um consolo poético, mas a afirmação de que a matéria de que somos feitos tem destino eterno.</p><p>Tradicionalmente pede-se aqui a graça de uma boa morte. Não é mórbido: é a única certeza de todo calendário, e quem a encara de frente costuma viver melhor o tempo que resta.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Não convinha que se tornasse pó o corpo que gerou a Vida.</p><cite>São João Damasceno, Homilia sobre a Dormição da Virgem</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">A graça de uma boa morte</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+<article class="mist" id="gloriosos-5" data-coroa="gloriosos" data-n="5">
+  <div class="numeral">V MISTÉRIO</div>
+  <h3>A Coroação de Nossa Senhora</h3>
+  <p class="ref">Apocalipse 12, 1; Lucas 1, 52</p>
+  <figure class="placa">
+    <div class="moldura" data-arquivo="Diego Velázquez - The Coronation of the Virgin - WGA24439.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Vel%C3%A1zquez%20-%20The%20Coronation%20of%20the%20Virgin%20-%20WGA24439.jpg?width=900" alt="A Coroação de Nossa Senhora" loading="lazy"></div>
+    <figcaption class="legenda">Diego Velázquez, <em>A Coroação da Virgem</em> (c. 1644) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20The%20Coronation%20of%20the%20Virgin%20-%20WGA24439.jpg">ver no Commons</a></figcaption>
+  </figure>
+  <p class="escritura">“Apareceu no céu um grande sinal: uma mulher vestida de sol, com uma coroa de doze estrelas.”</p>
+  <div class="corpo"><p>A humilde de Nazaré é coroada Rainha. É o Magnificat cumprido na própria pessoa que o cantou: elevou os humildes. Nenhuma promessa do Evangelho ficou por realizar nela.</p><p>Sua realeza é de intercessão, não de poder. Ela reina como mãe — e uma mãe reina pedindo. Toda a doutrina mariana se resume nisto: nada retém para si, tudo remete ao Filho.</p><p>E o que se contempla nela é o que se espera para si. A coroa dos santos não é privilégio de uma elite espiritual: é o destino comum de quem persevera. Encerre o terço pedindo essa perseverança — não a de um dia, mas a de todos os dias que faltam.</p></div>
+  <div class="padres">
+    <div class="rotulo">Comentário dos Padres</div>
+    <p>Nenhum outro é tão próximo de Deus como tu, nem ninguém alcança graça igual à que intercedes.</p><cite>São Germano de Constantinopla, Homilia sobre a Dormição</cite>
+  </div>
+  <div class="meta">
+    <div><span class="rotulo">Fruto</span><span class="valor">Perseverança e confiança filial</span></div>
+    <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
+  </div>
+  <div class="contas" data-contas></div>
+  <div class="dez-oracoes" data-dez></div>
+</article>
+  <p class="voltar-topo so-leitura"><a href="#indice">↑ voltar ao índice</a></p>
+</section>
+
+<section class="etapa" id="encerramento">
+  <div class="numeral">ENCERRAMENTO</div>
+  <h3>Ao fim das cinco dezenas</h3>
+  <div class="corpo">
+    <p>Salve-Rainha e oração final. Terço concluído — que a meditação de hoje encontre continuidade nas horas que vêm.</p>
+  </div>
+</section>
+
+<div id="nav">
+  <button id="btnVoltar">Anterior</button>
+  <button id="btnSeguir">Seguinte</button>
+</div>
+
+<section class="oracoes" id="oracoes">
+  <h2>Orações do Terço</h2>
+  <div class="regua"></div>
+  <div class="modo">
+    <strong>Ordem</strong>
+    <ol>
+      <li>Sinal da Cruz e Creio</li>
+      <li>Pai-Nosso, três Ave-Marias e Glória</li>
+      <li>Para cada mistério: anunciar, Pai-Nosso, dez Ave-Marias, Glória e a jaculatória de Fátima</li>
+      <li>Ao fim das cinco dezenas: Salve-Rainha e oração final</li>
+    </ol>
+  </div>
+  <div class="oracao" data-o="cruz"><h4>Sinal da Cruz</h4><p>Em nome do Pai, e do Filho, e do Espírito Santo. Amém.</p></div>
+  <div class="oracao" data-o="credo"><h4>Creio</h4><p>Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.</p></div>
+  <div class="oracao" data-o="pai"><h4>Pai-Nosso</h4><p>Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p></div>
+  <div class="oracao" data-o="ave"><h4>Ave-Maria</h4><p>Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p></div>
+  <div class="oracao" data-o="gloria"><h4>Glória</h4><p>Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p></div>
+  <div class="oracao" data-o="fatima"><h4>Ó meu Jesus</h4><p>Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.</p></div>
+  <div class="oracao" data-o="salve"><h4>Salve-Rainha</h4><p>Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.</p></div>
+  <div class="oracao" data-o="final"><h4>Oração final</h4><p>Ó Deus, cujo Filho único, com a sua vida, morte e ressurreição, nos alcançou os prêmios da salvação eterna, concedei-nos, nós vos pedimos, que, meditando estes mistérios do santíssimo Rosário da bem-aventurada Virgem Maria, imitemos o que contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.</p></div>
+  <p class="voltar-topo so-leitura"><a href="#indice">↑ voltar ao índice</a></p>
+</section>
+
+</div>
+
+<div class="lupa" id="lupa"><button class="fechar" id="fecharLupa" aria-label="Fechar">×</button><img id="lupaImg" alt=""></div>
+
+<script>
+(function(){
+"use strict";
+try{
+var ORDEM=["gozosos","luminosos","dolorosos","gloriosos"];
+var NOMES={gozosos:"Gozosos",luminosos:"Luminosos",dolorosos:"Dolorosos",gloriosos:"Gloriosos"};
+var DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+var PORDIA=["gloriosos","gozosos","dolorosos","gloriosos","luminosos","dolorosos","gozosos"];
+var hoje=new Date();
+var coroa=PORDIA[hoje.getDay()], etapa=0, conta=0;
+
+document.body.classList.add("js");
+
+/* --- guarda as imagens onde for possível --- */
+var mem={};
+var COFRE=(function(){
+  if(window.storage&&typeof window.storage.get==="function"){
+    return{ler:function(k){return window.storage.get(k).then(function(r){return r&&r.value?r.value:null})},
+           por:function(k,v){return window.storage.set(k,v)},
+           tirar:function(k){return window.storage.delete(k)}};
+  }
+  var bd=null;
+  function abrir(){return bd||(bd=new Promise(function(ok,nao){
+    try{var q=indexedDB.open("terco-diario",1);
+      q.onupgradeneeded=function(){q.result.createObjectStore("obras")};
+      q.onsuccess=function(){ok(q.result)}; q.onerror=function(){nao(q.error)};
+    }catch(e){nao(e)}}))}
+  function agir(modo,fn){return abrir().then(function(db){return new Promise(function(ok,nao){
+    var t=db.transaction("obras",modo),r=fn(t.objectStore("obras"));
+    t.onerror=function(){nao(t.error)}; t.oncomplete=function(){ok(r&&"result" in r?r.result:null)};
+  })})}
+  return{ler:function(k){return agir("readonly",function(s){return s.get(k)}).then(function(v){return v||null})},
+         por:function(k,v){return agir("readwrite",function(s){return s.put(v,k)})},
+         tirar:function(k){return agir("readwrite",function(s){return s.delete(k)})}};
+})();
+function ler(k){ if(mem[k]!==undefined) return Promise.resolve(mem[k]);
+  return COFRE.ler(k).then(function(v){mem[k]=v||null;return mem[k]}).catch(function(){mem[k]=null;return null}); }
+function guardar(k,v){ mem[k]=v; return COFRE.por(k,v).catch(function(){}); }
+function esquecer(k){ mem[k]=null; return COFRE.tirar(k).catch(function(){}); }
+
+function reduzir(arq){return new Promise(function(ok,nao){
+  var fr=new FileReader();
+  fr.onload=function(){ var im=new Image();
+    im.onload=function(){ var e=Math.min(1,1400/Math.max(im.width,im.height));
+      var c=document.createElement("canvas"); c.width=Math.round(im.width*e); c.height=Math.round(im.height*e);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",.82)); };
+    im.onerror=nao; im.src=fr.result; };
+  fr.onerror=nao; fr.readAsDataURL(arq); })}
+
+/* --- elementos --- */
+var mistérios={}; ORDEM.forEach(function(k){ mistérios[k]=[].slice.call(document.querySelectorAll('.mist[data-coroa="'+k+'"]')) });
+var abertura=document.getElementById("abertura"), encerramento=document.getElementById("encerramento");
+var controles=document.getElementById("controles"), navE=document.getElementById("nav");
+var lupa=document.getElementById("lupa"), lupaImg=document.getElementById("lupaImg");
+
+controles.innerHTML='<div class="coroas"></div><div class="dia-linha" id="diaLinha"></div><div class="trilho" id="trilho"></div>';
+var seletor=controles.querySelector(".coroas"), trilho=document.getElementById("trilho");
+ORDEM.forEach(function(k){ var b=document.createElement("button"); b.textContent=NOMES[k]; b.dataset.k=k;
+  b.onclick=function(){ coroa=k; etapa=0; conta=0; render(); }; seletor.appendChild(b); });
+
+function abrirLupa(src,alt){ if(!lupa)return; lupaImg.src=src; lupaImg.alt=alt||""; lupa.classList.add("aberta"); }
+function fecharLupa(){ if(!lupa)return; lupa.classList.remove("aberta"); lupaImg.src=""; }
+if(lupa){ lupa.onclick=fecharLupa; document.getElementById("fecharLupa").onclick=fecharLupa;
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") fecharLupa(); }); }
+
+function svgCoroa(){
+  var R=64,cx=88,cy=88,s='<svg id="coroaSvg" width="176" height="176" viewBox="0 0 176 176" role="button" tabindex="0" aria-label="Avançar uma conta">';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="rgba(201,162,39,.18)"/>';
+  s+='<circle class="pai '+(conta>0?"rezada":"")+' '+(conta===0?"ativa":"")+'" cx="'+cx+'" cy="'+(cy-R)+'" r="9"/>';
+  for(var i=1;i<=10;i++){ var a=(-90+i*(300/11)+30)*Math.PI/180;
+    s+='<circle class="conta '+(conta>i?"rezada":"")+' '+(conta===i?"ativa":"")+'" cx="'+(cx+R*Math.cos(a)).toFixed(1)+'" cy="'+(cy+R*Math.sin(a)).toFixed(1)+'" r="6.5"/>'; }
+  s+='<text x="'+cx+'" y="'+(cy+7)+'" text-anchor="middle" fill="#E6C767" font-family="Georgia,serif" font-size="26">'+(conta>10?"✦":conta)+'</text></svg>';
+  return s;
+}
+function textoEstado(){ return conta===0?"Reze o <strong>Pai-Nosso</strong>. Toque na coroa para avançar."
+  : conta<=10?"<strong>Ave-Maria "+conta+"</strong> de 10." : "Dezena completa. Reze o <strong>Glória</strong> e a jaculatória de Fátima."; }
+
+function montarContas(art){
+  var alvo=art.querySelector("[data-contas]"); if(!alvo)return;
+  alvo.innerHTML='<div class="rotulo">Dezena</div>'+svgCoroa()+'<div class="estado">'+textoEstado()+'</div><button class="reiniciar">Reiniciar a dezena</button>';
+  var svg=alvo.querySelector("#coroaSvg");
+  function avanca(){ conta=conta>10?0:conta+1; montarContas(art); }
+  svg.addEventListener("click",avanca);
+  svg.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();avanca();} });
+  alvo.querySelector(".reiniciar").onclick=function(){ conta=0; montarContas(art); };
+}
+
+function montarOracoes(art){
+  var alvo=art.querySelector("[data-dez]"); if(!alvo||alvo.dataset.pronto)return;
+  var d=document.createElement("details");
+  d.innerHTML='<summary>Orações da dezena</summary>';
+  ["pai","ave","gloria","fatima"].forEach(function(k){
+    var o=document.querySelector('#oracoes .oracao[data-o="'+k+'"]');
+    if(o) d.appendChild(o.cloneNode(true));
+  });
+  alvo.appendChild(d); alvo.dataset.pronto="1";
+}
+
+function montarImagem(art){
+  var mold=art.querySelector(".moldura"); if(!mold)return;
+  var arq=mold.dataset.arquivo, chave="obra-"+art.id;
+  var leg=art.querySelector(".legenda");
+  ler(chave).then(function(dados){
+    if(dados){ pintar(dados,true); } else { ligarFalha(); }
+  }).catch(ligarFalha);
+
+  function pintar(fonte,local){
+    mold.innerHTML='<img src="'+fonte+'" alt="">';
+    var im=mold.querySelector("img");
+    im.onclick=function(){ abrirLupa(local?fonte:remoto(1600)); };
+    if(!local) im.onerror=pedir;
+    if(local&&leg&&!leg.dataset.local){
+      leg.dataset.local="1";
+      var b=document.createElement("button"); b.textContent="remover";
+      b.onclick=function(){ esquecer(chave).then(function(){ delete leg.dataset.local; b.remove(); pintar(remoto(900),false); ligarFalha(); }); };
+      leg.appendChild(b);
+    }
+  }
+  function remoto(w){ return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(arq)+"?width="+w; }
+  function ligarFalha(){ var im=mold.querySelector("img"); if(im){ im.onerror=pedir; if(im.complete&&im.naturalWidth===0) pedir(); im.onclick=function(){abrirLupa(remoto(1600))}; } }
+  function pedir(){
+    mold.innerHTML='<div class="aviso">Esta obra não carrega aqui.<br>Guarde-a uma única vez.<span class="passos">'
+      +'<a class="passo" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(arq)+'" target="_blank" rel="noopener">1 · Abrir e salvar no celular</a>'
+      +'<button class="passo" type="button">2 · Escolher a imagem salva</button></span></div>'
+      +'<input type="file" accept="image/*" style="display:none">';
+    var ent=mold.querySelector("input");
+    mold.querySelector("button.passo").onclick=function(){ ent.click(); };
+    ent.onchange=function(){ var a=ent.files&&ent.files[0]; if(!a)return;
+      mold.innerHTML='<div class="aviso">Guardando…</div>';
+      reduzir(a).then(function(d){ return guardar(chave,d).then(function(){ pintar(d,true); }); }).catch(pedir); };
+  }
+}
+
+function render(){
+  [].forEach.call(document.querySelectorAll(".mist.ativo,.etapa.ativo"),function(e){e.classList.remove("ativo")});
+  var atual=null;
+  if(etapa===0){ abertura.classList.add("ativo"); atual=abertura; }
+  else if(etapa===6){ encerramento.classList.add("ativo"); atual=encerramento; }
+  else { atual=mistérios[coroa][etapa-1]; atual.classList.add("ativo");
+         montarContas(atual); montarOracoes(atual); try{montarImagem(atual)}catch(e){} }
+
+  [].forEach.call(seletor.children,function(b){ b.setAttribute("aria-pressed", b.dataset.k===coroa); });
+  document.getElementById("diaLinha").textContent =
+    (PORDIA[hoje.getDay()]===coroa? DIAS[hoje.getDay()]+" — a coroa de hoje"
+     : "Hoje é "+DIAS[hoje.getDay()].toLowerCase());
+
+  trilho.innerHTML="";
+  var rot=["Abertura","1º mistério","2º mistério","3º mistério","4º mistério","5º mistério","Encerramento"];
+  for(var i=0;i<7;i++){ (function(i){
+    var b=document.createElement("button"); b.innerHTML="<i></i>"; b.setAttribute("aria-label",rot[i]);
+    if(i<etapa)b.className="feito"; else if(i===etapa)b.className="atual";
+    b.onclick=function(){ etapa=i; conta=0; render(); };
+    trilho.appendChild(b); })(i); }
+
+  document.getElementById("btnVoltar").disabled = etapa===0;
+  document.getElementById("btnSeguir").textContent =
+    etapa===0?"Iniciar o primeiro mistério": etapa===5?"Ir ao encerramento": etapa===6?"Recomeçar":"Próximo mistério";
+  navE.parentNode.insertBefore(navE, null);
+  atual.parentNode.insertBefore(navE, atual.nextSibling);
+}
+
+document.getElementById("btnVoltar").onclick=function(){ if(etapa>0){etapa--;conta=0;render();window.scrollTo(0,0);} };
+document.getElementById("btnSeguir").onclick=function(){ etapa=etapa>=6?0:etapa+1; conta=0; render(); window.scrollTo(0,0); };
+
+render();
+}catch(e){ document.body.classList.remove("js"); }
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
