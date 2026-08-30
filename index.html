@@ -131,6 +131,64 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
 #btnVoltar:disabled{opacity:.3}
 #btnSeguir{background:var(--ouro);color:var(--noite);border:1px solid var(--ouro);font-weight:700;flex:1.5}
 
+/* ---------- modo oração ---------- */
+.btn-rezar{
+  display:none;width:100%;margin-top:14px;padding:14px 12px;cursor:pointer;
+  font-family:inherit;font-size:15.5px;letter-spacing:.06em;
+  background:none;color:var(--ouro-claro);border:1px solid var(--ouro);
+}
+.js .btn-rezar{display:block}
+.btn-rezar:hover{background:var(--ouro);color:var(--noite)}
+
+.rezo{
+  position:fixed;inset:0;z-index:40;background:#070B1E;
+  display:none;flex-direction:column;
+}
+.rezo.aberto{display:flex}
+.rezo-topo{
+  flex:0 0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.rezo-titulo{font-size:14px;color:var(--bruma);font-style:italic;line-height:1.3}
+.rezo-sair{
+  background:none;border:1px solid rgba(185,192,218,.3);color:var(--bruma);
+  font-family:inherit;font-size:13px;padding:7px 12px;cursor:pointer;flex-shrink:0;
+}
+.rezo-palco{
+  flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:0 12px;cursor:pointer;position:relative;
+}
+.rezo-palco img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  transition:opacity .5s ease;
+}
+.rezo-palco img.trocando{opacity:0}
+.rezo-legenda{
+  flex:0 0 auto;text-align:center;font-size:11.5px;color:#7C86AB;padding:7px 16px 0;
+}
+.rezo-base{
+  flex:0 0 auto;padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(201,162,39,.25);background:#0A0E24;
+}
+.rezo-contas{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:9px}
+.rezo-contas i{
+  width:9px;height:9px;border-radius:50%;background:rgba(185,192,218,.25);
+  transition:background .25s,transform .25s;
+}
+.rezo-contas i.rezada{background:var(--ouro)}
+.rezo-contas i.ativa{background:var(--ouro-claro);transform:scale(1.5)}
+.rezo-contas i.pai{width:13px;height:13px;margin-right:5px}
+.rezo-estado{text-align:center;font-size:15.5px;color:var(--pergaminho)}
+.rezo-estado span{color:var(--bruma);font-size:13.5px;display:block;margin-top:3px}
+.rezo-fim{
+  display:flex;gap:10px;margin-top:11px;
+}
+.rezo-fim button{
+  flex:1;font-family:inherit;font-size:14.5px;padding:11px;cursor:pointer;
+  background:var(--ouro);color:var(--noite);border:none;font-weight:700;
+}
+.rezo-fim button.secundario{background:none;color:var(--bruma);border:1px solid rgba(185,192,218,.3);font-weight:400}
+
 .lupa{position:fixed;inset:0;z-index:20;background:rgba(6,9,24,.96);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
 .lupa.aberta{display:flex}
 .lupa img{max-width:100%;max-height:88vh;object-fit:contain}
@@ -206,8 +264,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Anunciação do Anjo a Nossa Senhora</h3>
   <p class="ref">Lucas 1, 26-38</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Fra Angelico - The Annunciation - WGA0455.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0455.jpg?width=900" alt="A Anunciação do Anjo a Nossa Senhora" loading="lazy"></div>
-    <figcaption class="legenda">Fra Angelico, <em>Anunciação</em> (c. 1426) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0455.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Fra Angelico - The Annunciation - WGA0455.jpg" data-arq2="Leonardo da Vinci - Annunciazione - Google Art Project.jpg" data-cap2="Leonardo da Vinci, <em>Anunciação</em> (c. 1472) · Galeria Uffizi, Florença"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0455.jpg?width=900" alt="A Anunciação do Anjo a Nossa Senhora" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Fra Angelico, <em>Anunciação</em> (c. 1426) · Museu do Prado, Madri">Fra Angelico, <em>Anunciação</em> (c. 1426) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0455.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Eis aqui a serva do Senhor; faça-se em mim segundo a tua palavra.”</p>
   <div class="corpo"><p>Deus não irrompe: pergunta. O Onipotente detém-se diante da liberdade de uma jovem de aldeia e espera por uma resposta que poderia não vir. Toda a história da salvação fica suspensa naquele intervalo de silêncio entre a pergunta do anjo e o consentimento de Maria.</p><p>Repare que ela primeiro estranha e pergunta — “como se fará isto?” — e só depois consente. Não é uma obediência cega, é uma obediência lúcida, que quis entender antes de entregar-se. O “faça-se” não é resignação diante do inevitável; é o ato mais livre já praticado por uma criatura.</p><p>Considere quantas decisões o seu dia exige e quão raramente elas nascem desse mesmo silêncio. Peça hoje a graça de decidir a partir de dentro, e não a partir da pressa.</p></div>
@@ -219,6 +277,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Humildade</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -227,8 +286,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Visitação de Nossa Senhora a Santa Isabel</h3>
   <p class="ref">Lucas 1, 39-56</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Visitation by Domenico Ghirlandaio.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Visitation%20by%20Domenico%20Ghirlandaio.jpg?width=900" alt="A Visitação de Nossa Senhora a Santa Isabel" loading="lazy"></div>
-    <figcaption class="legenda">Domenico Ghirlandaio, <em>Visitação</em> (1491) · Museu do Louvre, Paris · <a href="https://commons.wikimedia.org/wiki/File:Visitation%20by%20Domenico%20Ghirlandaio.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Visitation by Domenico Ghirlandaio.jpg" data-arq2="Jacopo Pontormo - Visitation - WGA18127.jpg" data-cap2="Pontormo, <em>Visitação</em> (c. 1529) · Carmignano, Toscana"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Visitation%20by%20Domenico%20Ghirlandaio.jpg?width=900" alt="A Visitação de Nossa Senhora a Santa Isabel" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Domenico Ghirlandaio, <em>Visitação</em> (1491) · Museu do Louvre, Paris">Domenico Ghirlandaio, <em>Visitação</em> (1491) · Museu do Louvre, Paris · <a href="https://commons.wikimedia.org/wiki/File:Visitation%20by%20Domenico%20Ghirlandaio.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Maria partiu apressadamente para a região montanhosa.”</p>
   <div class="corpo"><p>Ela acabara de receber a maior notícia já dada a um ser humano — e o primeiro efeito não foi recolher-se, foi caminhar. Uns cem quilômetros de estrada difícil para servir uma parenta idosa. A graça verdadeira não deixa ninguém sentado.</p><p>É também o primeiro encontro de duas gestações improváveis: a de uma virgem e a de uma estéril. Deus escolhe começar a nova aliança na conversa doméstica de duas mulheres, longe do templo e do poder.</p><p>O Magnificat, que nasce daí, é o cântico mais revolucionário do Evangelho: derruba os poderosos, eleva os humildes, sacia os famintos. Vale rezá-lo devagar hoje, perguntando de que lado dessas inversões a nossa vida costuma estar.</p></div>
@@ -240,6 +299,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Caridade fraterna</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -248,8 +308,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>O Nascimento de Jesus em Belém</h3>
   <p class="ref">Lucas 2, 1-20</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Mystic Nativity, Sandro Botticelli.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mystic%20Nativity%2C%20Sandro%20Botticelli.jpg?width=900" alt="O Nascimento de Jesus em Belém" loading="lazy"></div>
-    <figcaption class="legenda">Sandro Botticelli, <em>Natividade Mística</em> (1500) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Mystic%20Nativity%2C%20Sandro%20Botticelli.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Mystic Nativity, Sandro Botticelli.jpg" data-arq2="Gerard van Honthorst - Adoration of the Shepherds - WGA11657.jpg" data-cap2="Gerard van Honthorst, <em>Adoração dos Pastores</em> (1622) · Museu Wallraf-Richartz, Colônia"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mystic%20Nativity%2C%20Sandro%20Botticelli.jpg?width=900" alt="O Nascimento de Jesus em Belém" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Sandro Botticelli, <em>Natividade Mística</em> (1500) · National Gallery, Londres">Sandro Botticelli, <em>Natividade Mística</em> (1500) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Mystic%20Nativity%2C%20Sandro%20Botticelli.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Envolveu-o em faixas e reclinou-o numa manjedoura, porque não havia lugar para eles na hospedaria.”</p>
   <div class="corpo"><p>O Verbo eterno começa a existir entre nós sem poder falar. A onipotência escolhe a forma mais dependente que existe: um recém-nascido, que precisa de tudo e não pode dar nada em troca.</p><p>Repare em quem é convocado: pastores, gente de reputação duvidosa, que dormia ao relento com o rebanho e cujo testemunho nem era aceito em juízo. São eles as primeiras testemunhas. Deus escolhe as testemunhas que o mundo desqualifica.</p><p>A frase de Lucas — não havia lugar — é menos uma queixa de hospedagem do que um diagnóstico. Pergunte-se hoje que lugar concreto, e não apenas sentimental, o senhor tem reservado para Ele.</p></div>
@@ -261,6 +321,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Pobreza de espírito e desapego</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -269,8 +330,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Apresentação do Menino Jesus no Templo</h3>
   <p class="ref">Lucas 2, 22-38</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Het loflied van Simeon, Rembrandt van Rijn, 1631, Mauritshuis, The Hague.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Het%20loflied%20van%20Simeon%2C%20Rembrandt%20van%20Rijn%2C%201631%2C%20Mauritshuis%2C%20The%20Hague.jpg?width=900" alt="A Apresentação do Menino Jesus no Templo" loading="lazy"></div>
-    <figcaption class="legenda">Rembrandt, <em>Simeão no Templo</em> (1631) · Mauritshuis, Haia · <a href="https://commons.wikimedia.org/wiki/File:Het%20loflied%20van%20Simeon%2C%20Rembrandt%20van%20Rijn%2C%201631%2C%20Mauritshuis%2C%20The%20Hague.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Het loflied van Simeon, Rembrandt van Rijn, 1631, Mauritshuis, The Hague.jpg" data-arq2="Ambrogio Lorenzetti - The Presentation in the Temple - WGA13480.jpg" data-cap2="Ambrogio Lorenzetti, <em>Apresentação no Templo</em> (1342) · Galeria Uffizi, Florença"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Het%20loflied%20van%20Simeon%2C%20Rembrandt%20van%20Rijn%2C%201631%2C%20Mauritshuis%2C%20The%20Hague.jpg?width=900" alt="A Apresentação do Menino Jesus no Templo" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Rembrandt, <em>Simeão no Templo</em> (1631) · Mauritshuis, Haia">Rembrandt, <em>Simeão no Templo</em> (1631) · Mauritshuis, Haia · <a href="https://commons.wikimedia.org/wiki/File:Het%20loflied%20van%20Simeon%2C%20Rembrandt%20van%20Rijn%2C%201631%2C%20Mauritshuis%2C%20The%20Hague.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Agora, Senhor, podes deixar teu servo partir em paz, segundo a tua palavra.”</p>
   <div class="corpo"><p>Maria e José cumprem a Lei como qualquer casal pobre — a oferta de duas rolinhas era a alternativa prevista para quem não podia pagar um cordeiro. A Sagrada Família submete-se às regras comuns sem invocar privilégio algum.</p><p>E é ali, na rotina de um rito, que dois anciãos reconhecem o que ninguém mais vê. Simeão e Ana passaram a vida esperando; a fidelidade prolongada afinou-lhes o olhar. O reconhecimento é fruto da perseverança, não da sorte.</p><p>No mesmo instante vem a profecia da espada. A alegria e o anúncio da dor chegam juntos, no mesmo abraço. É honesto: seguir a Cristo nunca foi oferecido como isenção de sofrimento.</p></div>
@@ -282,6 +343,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Obediência e pureza de coração</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -290,8 +352,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Perda e o Encontro do Menino Jesus no Templo</h3>
   <p class="ref">Lucas 2, 41-52</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Simone Martini - Christ Discovered in the Temple - Google Art Project.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simone%20Martini%20-%20Christ%20Discovered%20in%20the%20Temple%20-%20Google%20Art%20Project.jpg?width=900" alt="A Perda e o Encontro do Menino Jesus no Templo" loading="lazy"></div>
-    <figcaption class="legenda">Simone Martini, <em>Cristo voltando dos doutores</em> (1342) · Walker Art Gallery, Liverpool · <a href="https://commons.wikimedia.org/wiki/File:Simone%20Martini%20-%20Christ%20Discovered%20in%20the%20Temple%20-%20Google%20Art%20Project.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Simone Martini - Christ Discovered in the Temple - Google Art Project.jpg" data-arq2="Duccio di Buoninsegna - Christ among the Doctors - WGA06751.jpg" data-cap2="Duccio di Buoninsegna, <em>Cristo entre os doutores</em> · Museu da Ópera do Duomo, Siena"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simone%20Martini%20-%20Christ%20Discovered%20in%20the%20Temple%20-%20Google%20Art%20Project.jpg?width=900" alt="A Perda e o Encontro do Menino Jesus no Templo" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Simone Martini, <em>Cristo voltando dos doutores</em> (1342) · Walker Art Gallery, Liverpool">Simone Martini, <em>Cristo voltando dos doutores</em> (1342) · Walker Art Gallery, Liverpool · <a href="https://commons.wikimedia.org/wiki/File:Simone%20Martini%20-%20Christ%20Discovered%20in%20the%20Temple%20-%20Google%20Art%20Project.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Por que me procuráveis? Não sabíeis que devo ocupar-me das coisas de meu Pai?”</p>
   <div class="corpo"><p>Três dias de angústia — os mesmos três dias que separarão a Sexta-feira da Páscoa. Maria experimenta antecipadamente a ausência do Filho, e o Evangelho não esconde que ela não compreendeu a resposta que recebeu.</p><p>Aqui está o consolo maior deste mistério: a Mãe de Deus atravessa períodos de escuridão e de incompreensão. Guarda as palavras no coração sem ainda entendê-las. A fé não é a ausência de perguntas; é a fidelidade que continua enquanto a resposta não chega.</p><p>E o encontro se dá no templo, entre os doutores. Quem perdeu o senso de Deus na dispersão só o recupera voltando ao lugar onde Ele se dá — a oração, a Palavra, os sacramentos.</p></div>
@@ -303,6 +365,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Buscar a Deus acima de tudo</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -320,8 +383,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>O Batismo de Jesus no Jordão</h3>
   <p class="ref">Mateus 3, 13-17</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Piero della Francesca - Baptism of Christ - WGA17595.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20Baptism%20of%20Christ%20-%20WGA17595.jpg?width=900" alt="O Batismo de Jesus no Jordão" loading="lazy"></div>
-    <figcaption class="legenda">Piero della Francesca, <em>Batismo de Cristo</em> (c. 1450) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20Baptism%20of%20Christ%20-%20WGA17595.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Piero della Francesca - Baptism of Christ - WGA17595.jpg" data-arq2="Paolo Veronese - Baptism of Christ - WGA24812.jpg" data-cap2="Paolo Veronese, <em>Batismo de Cristo</em> · Web Gallery of Art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20Baptism%20of%20Christ%20-%20WGA17595.jpg?width=900" alt="O Batismo de Jesus no Jordão" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Piero della Francesca, <em>Batismo de Cristo</em> (c. 1450) · National Gallery, Londres">Piero della Francesca, <em>Batismo de Cristo</em> (c. 1450) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20Baptism%20of%20Christ%20-%20WGA17595.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Este é o meu Filho amado, em quem pus o meu agrado.”</p>
   <div class="corpo"><p>O único que não precisava de purificação entra na fila dos pecadores. João resiste, e Jesus insiste. É a primeira vez, na vida pública, que Ele se coloca no lugar que não lhe cabia — gesto que se completará na cruz.</p><p>O céu se abre, o Espírito desce, a voz declara a filiação. Repare que a declaração vem antes de qualquer milagre, antes de qualquer pregação. Jesus é chamado de Filho amado sem ainda ter feito nada de público. A identidade precede a obra.</p><p>Isso reordena a vida de quem se acostumou a medir-se pelo que produz. O senhor é amado antes do resultado do dia, e não por causa dele. Renove hoje, com atenção, as promessas do seu próprio batismo.</p></div>
@@ -333,6 +396,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Fidelidade às promessas do Batismo</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -341,8 +405,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Autorrevelação de Jesus nas Bodas de Caná</h3>
   <p class="ref">João 2, 1-12</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Giotto - Scrovegni - -24- - Marriage at Cana.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto%20-%20Scrovegni%20-%20-24-%20-%20Marriage%20at%20Cana.jpg?width=900" alt="A Autorrevelação de Jesus nas Bodas de Caná" loading="lazy"></div>
-    <figcaption class="legenda">Giotto, <em>Bodas de Caná</em> (c. 1305) · Capela Scrovegni, Pádua · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20-%20Scrovegni%20-%20-24-%20-%20Marriage%20at%20Cana.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Giotto - Scrovegni - -24- - Marriage at Cana.jpg" data-arq2="Paolo Veronese, The Wedding at Cana.JPG" data-cap2="Paolo Veronese, <em>As Bodas de Caná</em> (1563) · Museu do Louvre, Paris"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto%20-%20Scrovegni%20-%20-24-%20-%20Marriage%20at%20Cana.jpg?width=900" alt="A Autorrevelação de Jesus nas Bodas de Caná" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Giotto, <em>Bodas de Caná</em> (c. 1305) · Capela Scrovegni, Pádua">Giotto, <em>Bodas de Caná</em> (c. 1305) · Capela Scrovegni, Pádua · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20-%20Scrovegni%20-%20-24-%20-%20Marriage%20at%20Cana.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Fazei tudo o que ele vos disser.”</p>
   <div class="corpo"><p>O primeiro sinal não acontece num templo nem diante de uma multidão doente: acontece numa festa de casamento que estava prestes a virar vexame social. Deus preocupa-se com a alegria das pessoas e com a honra de uma família modesta.</p><p>Maria percebe a falta antes de todos e não faz exigências — apenas constata: “não têm mais vinho”. É o modelo de toda intercessão: apresentar a necessidade e deixar o modo com Ele.</p><p>As últimas palavras dela registradas no Evangelho são uma instrução dirigida a nós. Tudo o que Maria tem a dizer à Igreja cabe em cinco palavras que apontam para outro.</p></div>
@@ -354,6 +418,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Confiança na intercessão de Maria</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -362,8 +427,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>O Anúncio do Reino de Deus e o convite à conversão</h3>
   <p class="ref">Marcos 1, 14-15; Mateus 5, 1-12</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Fra Angelico, Sermon on the Mount, 1446-43; Convent of San Marco, Florence.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%2C%20Sermon%20on%20the%20Mount%2C%201446-43%3B%20Convent%20of%20San%20Marco%2C%20Florence.jpg?width=900" alt="O Anúncio do Reino de Deus e o convite à conversão" loading="lazy"></div>
-    <figcaption class="legenda">Fra Angelico, <em>O Sermão da Montanha</em> (c. 1440) · Convento de San Marco, Florença · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%2C%20Sermon%20on%20the%20Mount%2C%201446-43%3B%20Convent%20of%20San%20Marco%2C%20Florence.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Fra Angelico, Sermon on the Mount, 1446-43; Convent of San Marco, Florence.jpg" data-arq2="Rembrandt The Hundred Guilder Print.jpg" data-cap2="Rembrandt, <em>Cristo pregando</em> (c. 1649) · Água-forte conhecida como Estampa dos Cem Florins"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%2C%20Sermon%20on%20the%20Mount%2C%201446-43%3B%20Convent%20of%20San%20Marco%2C%20Florence.jpg?width=900" alt="O Anúncio do Reino de Deus e o convite à conversão" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Fra Angelico, <em>O Sermão da Montanha</em> (c. 1440) · Convento de San Marco, Florença">Fra Angelico, <em>O Sermão da Montanha</em> (c. 1440) · Convento de San Marco, Florença · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%2C%20Sermon%20on%20the%20Mount%2C%201446-43%3B%20Convent%20of%20San%20Marco%2C%20Florence.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“O tempo se cumpriu e o Reino de Deus está próximo: convertei-vos e crede no Evangelho.”</p>
   <div class="corpo"><p>Convertei-vos traduz metanoia: mudar a mente, mudar o modo de olhar. Não é apenas corrigir condutas isoladas, é rever o critério pelo qual se julga o que vale a pena.</p><p>E as Bem-aventuranças invertem sistematicamente esse critério. Chamam felizes exatamente aqueles que qualquer avaliação sensata classificaria como perdedores: os pobres, os que choram, os mansos, os perseguidos. É uma reordenação completa do que se entende por vida bem-sucedida.</p><p>Este mistério contém também as parábolas da misericórdia e o perdão dos pecados. Vale perguntar hoje a quem o senhor ainda não perdoou, e em que ponto concreto o Evangelho ainda não foi autorizado a mudar de fato o seu juízo.</p></div>
@@ -375,6 +440,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Conversão contínua e misericórdia</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -383,8 +449,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Transfiguração</h3>
   <p class="ref">Mateus 17, 1-8</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Transfiguration Raphael.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Transfiguration%20Raphael.jpg?width=900" alt="A Transfiguração" loading="lazy"></div>
-    <figcaption class="legenda">Rafael, <em>A Transfiguração</em> (1516-1520) · Pinacoteca Vaticana, Roma · <a href="https://commons.wikimedia.org/wiki/File:Transfiguration%20Raphael.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Transfiguration Raphael.jpg" data-arq2="Giovanni Bellini - Trasfigurazione di Cristo.jpg" data-cap2="Giovanni Bellini, <em>Transfiguração</em> (c. 1480) · Museu de Capodimonte, Nápoles"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Transfiguration%20Raphael.jpg?width=900" alt="A Transfiguração" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Rafael, <em>A Transfiguração</em> (1516-1520) · Pinacoteca Vaticana, Roma">Rafael, <em>A Transfiguração</em> (1516-1520) · Pinacoteca Vaticana, Roma · <a href="https://commons.wikimedia.org/wiki/File:Transfiguration%20Raphael.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Seu rosto resplandeceu como o sol e suas vestes tornaram-se brancas como a luz.”</p>
   <div class="corpo"><p>Jesus leva apenas três discípulos — os mesmos que depois O verão agonizar no Horto. A glória é mostrada de antemão precisamente a quem terá de sustentar o escândalo da cruz. Deus dá a consolação antes da prova, e não depois.</p><p>Pedro quer levantar três tendas e permanecer ali. É o instinto de todo consolo espiritual: fixar-se nele. Mas a nuvem se dissipa e é preciso descer a montanha, porque o monte não é o destino, é o alento para o caminho.</p><p>No fim, restam sozinhos com Jesus. Moisés e Elias desaparecem: a Lei e os Profetas cumpriram sua função de apontar. Fica Ele, e a ordem do Pai — escutai-O.</p></div>
@@ -396,6 +462,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Desejo da santidade</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -404,8 +471,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Instituição da Eucaristia</h3>
   <p class="ref">Mateus 26, 26-29; João 13, 1-15</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Joan de Joanes - The Last Supper - WGA12058.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Joan%20de%20Joanes%20-%20The%20Last%20Supper%20-%20WGA12058.jpg?width=900" alt="A Instituição da Eucaristia" loading="lazy"></div>
-    <figcaption class="legenda">Juan de Juanes, <em>A Última Ceia</em> (c. 1562) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Joan%20de%20Joanes%20-%20The%20Last%20Supper%20-%20WGA12058.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Joan de Joanes - The Last Supper - WGA12058.jpg" data-arq2="Leonardo da Vinci - The Last Supper high res.jpg" data-cap2="Leonardo da Vinci, <em>A Última Ceia</em> (1495-1498) · Santa Maria delle Grazie, Milão"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Joan%20de%20Joanes%20-%20The%20Last%20Supper%20-%20WGA12058.jpg?width=900" alt="A Instituição da Eucaristia" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Juan de Juanes, <em>A Última Ceia</em> (c. 1562) · Museu do Prado, Madri">Juan de Juanes, <em>A Última Ceia</em> (c. 1562) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Joan%20de%20Joanes%20-%20The%20Last%20Supper%20-%20WGA12058.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Tomai e comei: isto é o meu corpo, que será entregue por vós.”</p>
   <div class="corpo"><p>Na mesma noite em que foi traído. A frase de São Paulo situa a Eucaristia exatamente no ponto em que a traição já estava em curso — e Judas estava à mesa. O dom não foi condicionado à fidelidade dos que o recebiam.</p><p>Antes de partir o pão, Ele lava os pés. As duas coisas se explicam mutuamente: o corpo que se dá em alimento é o mesmo que se ajoelha diante dos discípulos. Não há eucaristia sem serviço, nem serviço cristão que não beba dali.</p><p>Meditar este mistério é examinar como o senhor tem chegado à comunhão: com que preparação, com que atenção, com que ação de graças depois. A frequência sem atenção acaba produzindo hábito, e o hábito embota.</p></div>
@@ -417,6 +484,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Amor e reverência eucarística</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -434,8 +502,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Agonia de Jesus no Horto</h3>
   <p class="ref">Mateus 26, 36-46</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Mantegna, Andrea - Agony in the Garden - National Gallery, London.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mantegna%2C%20Andrea%20-%20Agony%20in%20the%20Garden%20-%20National%20Gallery%2C%20London.jpg?width=900" alt="A Agonia de Jesus no Horto" loading="lazy"></div>
-    <figcaption class="legenda">Andrea Mantegna, <em>A Oração no Horto</em> (c. 1459) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Mantegna%2C%20Andrea%20-%20Agony%20in%20the%20Garden%20-%20National%20Gallery%2C%20London.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Mantegna, Andrea - Agony in the Garden - National Gallery, London.jpg" data-arq2="Bellini,Giovanni - Agony in the Garden - National Gallery.jpg" data-cap2="Giovanni Bellini, <em>Oração no Horto</em> (c. 1465) · National Gallery, Londres"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mantegna%2C%20Andrea%20-%20Agony%20in%20the%20Garden%20-%20National%20Gallery%2C%20London.jpg?width=900" alt="A Agonia de Jesus no Horto" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Andrea Mantegna, <em>A Oração no Horto</em> (c. 1459) · National Gallery, Londres">Andrea Mantegna, <em>A Oração no Horto</em> (c. 1459) · National Gallery, Londres · <a href="https://commons.wikimedia.org/wiki/File:Mantegna%2C%20Andrea%20-%20Agony%20in%20the%20Garden%20-%20National%20Gallery%2C%20London.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Pai, se possível, afasta de mim este cálice. Contudo, não se faça o que eu quero, mas o que tu queres.”</p>
   <div class="corpo"><p>Aqui Cristo tem medo. O Evangelho usa palavras fortes — começou a entristecer-se e a angustiar-se; a minha alma está triste até a morte. Não há estoicismo nenhum. Ele pede, explicitamente, que aquilo não aconteça.</p><p>É o mistério mais consolador para quem já rezou pedindo um livramento que não veio. A oração de Jesus não foi atendida no que pedia, e foi perfeitamente atendida no que era: o Pai não afastou o cálice, mas enviou um anjo para confortá-Lo.</p><p>E os amigos dormem. Três vezes Ele volta e três vezes os encontra dormindo. A solidão de Cristo começa antes dos algozes: começa entre os seus. Ofereça hoje aquilo que o senhor pediu e não recebeu.</p></div>
@@ -447,6 +515,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Contrição e conformidade à vontade de Deus</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -455,8 +524,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Flagelação</h3>
   <p class="ref">João 19, 1; Isaías 53, 5</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Piero della Francesca - The Flagellation - WGA17600.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20The%20Flagellation%20-%20WGA17600.jpg?width=900" alt="A Flagelação" loading="lazy"></div>
-    <figcaption class="legenda">Piero della Francesca, <em>A Flagelação de Cristo</em> (c. 1460) · Galeria Nacional das Marcas, Urbino · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20The%20Flagellation%20-%20WGA17600.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Piero della Francesca - The Flagellation - WGA17600.jpg" data-arq2="Caravaggio - La Flagellazione di Cristo.jpg" data-cap2="Caravaggio, <em>Flagelação de Cristo</em> (c. 1607) · Museu de Capodimonte, Nápoles"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20The%20Flagellation%20-%20WGA17600.jpg?width=900" alt="A Flagelação" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Piero della Francesca, <em>A Flagelação de Cristo</em> (c. 1460) · Galeria Nacional das Marcas, Urbino">Piero della Francesca, <em>A Flagelação de Cristo</em> (c. 1460) · Galeria Nacional das Marcas, Urbino · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20The%20Flagellation%20-%20WGA17600.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Ele foi ferido por causa das nossas transgressões; e por suas chagas fomos curados.”</p>
   <div class="corpo"><p>Pilatos manda flagelar como medida intermediária — na expectativa de que o espetáculo da carne rasgada bastasse para acalmar a multidão. É a violência aplicada por cálculo, por conveniência política, por quem sabia que ali não havia crime.</p><p>Esse é o mistério do corpo. Numa cultura que trata o corpo ora como ídolo, ora como objeto descartável, aqui ele é o lugar mesmo da redenção — não desprezado, mas oferecido.</p><p>A tradição associa a este mistério a mortificação dos sentidos. Não como desprezo pelo mundo, mas como treino elementar de domínio: quem não consegue governar o próprio olhar e o próprio apetite dificilmente governará algo maior.</p></div>
@@ -468,6 +537,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Mortificação dos sentidos</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -476,8 +546,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Coroação de Espinhos</h3>
   <p class="ref">Mateus 27, 27-31</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Titian - Crowning with Thorns - WGA22845.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Titian%20-%20Crowning%20with%20Thorns%20-%20WGA22845.jpg?width=900" alt="A Coroação de Espinhos" loading="lazy"></div>
-    <figcaption class="legenda">Ticiano, <em>Coroação de Espinhos</em> (c. 1570) · Alte Pinakothek, Munique · <a href="https://commons.wikimedia.org/wiki/File:Titian%20-%20Crowning%20with%20Thorns%20-%20WGA22845.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Titian - Crowning with Thorns - WGA22845.jpg" data-arq2="The Crowning with Thorns-Caravaggio (1602).jpg" data-cap2="Caravaggio, <em>Coroação de Espinhos</em> (c. 1602) · Kunsthistorisches Museum, Viena"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Titian%20-%20Crowning%20with%20Thorns%20-%20WGA22845.jpg?width=900" alt="A Coroação de Espinhos" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Ticiano, <em>Coroação de Espinhos</em> (c. 1570) · Alte Pinakothek, Munique">Ticiano, <em>Coroação de Espinhos</em> (c. 1570) · Alte Pinakothek, Munique · <a href="https://commons.wikimedia.org/wiki/File:Titian%20-%20Crowning%20with%20Thorns%20-%20WGA22845.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Tecendo uma coroa de espinhos, puseram-lha sobre a cabeça, e ajoelhavam-se diante dele, escarnecendo.”</p>
   <div class="corpo"><p>Este é o sofrimento do escárnio, e ele é de outra natureza. Não se trata de dor física apenas: trata-se de ser transformado em piada. A coorte inteira participa da brincadeira — o manto, o caniço, a mesura fingida.</p><p>Cristo é ridicularizado exatamente naquilo que é verdadeiro: chamam-no rei por zombaria, e Ele é rei. A verdade sendo usada como material de deboche.</p><p>Quem exerce alguma autoridade tem neste mistério um espelho severo. Toda autoridade humana é tentada a confundir-se com a coroa que a adorna. A coroa de Cristo é de espinhos, e serve para lembrar que mandar, no Evangelho, é uma forma de servir e de carregar.</p></div>
@@ -489,6 +559,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Humildade e domínio do orgulho</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -497,8 +568,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>Jesus carrega a cruz até o Calvário</h3>
   <p class="ref">João 19, 17; Lucas 23, 26-31</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="El Greco - Christ Carrying the Cross - WGA10559.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Greco%20-%20Christ%20Carrying%20the%20Cross%20-%20WGA10559.jpg?width=900" alt="Jesus carrega a cruz até o Calvário" loading="lazy"></div>
-    <figcaption class="legenda">El Greco, <em>Cristo abraçando a Cruz</em> (c. 1580) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20Christ%20Carrying%20the%20Cross%20-%20WGA10559.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="El Greco - Christ Carrying the Cross - WGA10559.jpg" data-arq2="Titian - Christ Carrying the Cross - WGA22841.jpg" data-cap2="Ticiano, <em>Cristo carregando a cruz</em> (c. 1565) · Museu do Prado, Madri"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Greco%20-%20Christ%20Carrying%20the%20Cross%20-%20WGA10559.jpg?width=900" alt="Jesus carrega a cruz até o Calvário" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="El Greco, <em>Cristo abraçando a Cruz</em> (c. 1580) · Museu do Prado, Madri">El Greco, <em>Cristo abraçando a Cruz</em> (c. 1580) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20Christ%20Carrying%20the%20Cross%20-%20WGA10559.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Levando ele mesmo a sua cruz, saiu para o lugar chamado Calvário.”</p>
   <div class="corpo"><p>Ele cai, e é levantado. Precisa de Simão de Cirene, que foi obrigado a ajudar e não se ofereceu. A redenção do mundo passa pela colaboração de um homem constrangido — o que devolve esperança a todos os nossos serviços feitos de má vontade.</p><p>No caminho, Ele consola as mulheres que choram por Ele. Mesmo esmagado, continua olhando para fora de si.</p><p>A tradição fixou aqui a virtude da paciência, palavra que vem de padecer: a capacidade de sustentar o peso sem largá-lo e sem azedar. Pense na cruz concreta que o senhor carrega — aquela que não escolheu e não pode devolver — e ofereça o trecho de hoje.</p></div>
@@ -510,6 +581,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Paciência nas provações</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -518,8 +590,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Crucifixão e Morte de Jesus</h3>
   <p class="ref">João 19, 25-30</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Diego Velázquez - Christ on the Cross - WGA24389.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Vel%C3%A1zquez%20-%20Christ%20on%20the%20Cross%20-%20WGA24389.jpg?width=900" alt="A Crucifixão e Morte de Jesus" loading="lazy"></div>
-    <figcaption class="legenda">Diego Velázquez, <em>Cristo Crucificado</em> (c. 1632) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20Christ%20on%20the%20Cross%20-%20WGA24389.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Diego Velázquez - Christ on the Cross - WGA24389.jpg" data-arq2="Titian - Crucifixion - WGA22820.jpg" data-cap2="Ticiano, <em>Crucifixão</em> (1558) · Igreja de San Domenico, Ancona"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Vel%C3%A1zquez%20-%20Christ%20on%20the%20Cross%20-%20WGA24389.jpg?width=900" alt="A Crucifixão e Morte de Jesus" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Diego Velázquez, <em>Cristo Crucificado</em> (c. 1632) · Museu do Prado, Madri">Diego Velázquez, <em>Cristo Crucificado</em> (c. 1632) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20Christ%20on%20the%20Cross%20-%20WGA24389.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Eis aí o teu filho. Eis aí a tua mãe.” — “Está consumado.”</p>
   <div class="corpo"><p>Do alto da cruz, com o fôlego contado, Ele gasta parte das últimas palavras para resolver uma questão doméstica: entrega a Mãe ao discípulo e o discípulo à Mãe. A Igreja recebe ali a maternidade de Maria.</p><p>Antes disso, houve o grito do abandono, e depois a entrega serena do espírito. As duas coisas cabem no mesmo homem e na mesma hora. Quem já atravessou um luto sabe que fé e desolação não se excluem.</p><p>Está consumado não significa acabou, mas está levado até o fim. É o único ponto da história em que alguém pôde dizer isso com verdade absoluta. Fique um instante em silêncio diante do Crucificado antes de continuar.</p></div>
@@ -531,6 +603,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Perseverança final</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -548,8 +621,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Ressurreição do Senhor</h3>
   <p class="ref">João 20, 1-18; Marcos 16, 1-8</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Piero della Francesca - Resurrection - WGA17609.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20Resurrection%20-%20WGA17609.jpg?width=900" alt="A Ressurreição do Senhor" loading="lazy"></div>
-    <figcaption class="legenda">Piero della Francesca, <em>A Ressurreição</em> (c. 1463) · Museu Cívico de Sansepolcro · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20Resurrection%20-%20WGA17609.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Piero della Francesca - Resurrection - WGA17609.jpg" data-arq2="Titian - Noli me tangere - WGA22737.jpg" data-cap2="Ticiano, <em>Noli me tangere</em> (c. 1514) · National Gallery, Londres"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero%20della%20Francesca%20-%20Resurrection%20-%20WGA17609.jpg?width=900" alt="A Ressurreição do Senhor" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Piero della Francesca, <em>A Ressurreição</em> (c. 1463) · Museu Cívico de Sansepolcro">Piero della Francesca, <em>A Ressurreição</em> (c. 1463) · Museu Cívico de Sansepolcro · <a href="https://commons.wikimedia.org/wiki/File:Piero%20della%20Francesca%20-%20Resurrection%20-%20WGA17609.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Por que buscais entre os mortos aquele que está vivo?”</p>
   <div class="corpo"><p>Ninguém viu o instante. Os Evangelhos narram o antes e o depois — o túmulo lacrado e o túmulo vazio — mas o momento em si permanece fora do alcance de qualquer testemunha. A Ressurreição não é um fato dentro da história comum; é a história comum sendo aberta por fora.</p><p>As primeiras testemunhas são mulheres, cujo depoimento não tinha valor legal na época. Se a Igreja tivesse inventado a história, teria escolhido testemunhas mais convenientes.</p><p>E Maria Madalena só reconhece o Senhor quando Ele a chama pelo nome. O Ressuscitado não é reconhecido pela aparência, mas pela relação. Este é o mistério que sustenta todos os outros: sem ele, como diz São Paulo, a nossa fé seria vã.</p></div>
@@ -561,6 +634,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Fé</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -569,8 +643,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Ascensão do Senhor</h3>
   <p class="ref">Atos 1, 6-11</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Giotto - Scrovegni - -38- - Ascension.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto%20-%20Scrovegni%20-%20-38-%20-%20Ascension.jpg?width=900" alt="A Ascensão do Senhor" loading="lazy"></div>
-    <figcaption class="legenda">Giotto, <em>Ascensão</em> (c. 1305) · Capela Scrovegni, Pádua · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20-%20Scrovegni%20-%20-38-%20-%20Ascension.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Giotto - Scrovegni - -38- - Ascension.jpg" data-arq2="Giotto di Bondone - Ascension of Christ - WGA09156.jpg" data-cap2="Giotto, <em>Ascensão de Cristo</em> (c. 1320) · Série Vida de Cristo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giotto%20-%20Scrovegni%20-%20-38-%20-%20Ascension.jpg?width=900" alt="A Ascensão do Senhor" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Giotto, <em>Ascensão</em> (c. 1305) · Capela Scrovegni, Pádua">Giotto, <em>Ascensão</em> (c. 1305) · Capela Scrovegni, Pádua · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20-%20Scrovegni%20-%20-38-%20-%20Ascension.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Homens da Galileia, por que estais aí a olhar para o céu?”</p>
   <div class="corpo"><p>A pergunta dos anjos é quase uma repreensão. Não é olhando para cima que se responde à Ascensão, é indo. A última cena da vida terrena de Jesus é, na prática, um envio.</p><p>E há aqui algo vertiginoso: Ele sobe levando a humanidade que assumiu. A carne humana entra em Deus. O céu deixa de ser um lugar abstrato e passa a ter um rosto conhecido.</p><p>Cristo se retira da visibilidade justamente para tornar-se acessível em toda parte. A ausência que fica não é vazio: é o espaço que o Espírito virá preencher e que a nossa ação no mundo deve ocupar.</p></div>
@@ -582,6 +656,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Esperança e desejo do céu</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -590,8 +665,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Vinda do Espírito Santo</h3>
   <p class="ref">Atos 2, 1-13</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="El Greco - The Pentecost - WGA10533.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Greco%20-%20The%20Pentecost%20-%20WGA10533.jpg?width=900" alt="A Vinda do Espírito Santo" loading="lazy"></div>
-    <figcaption class="legenda">El Greco, <em>Pentecostes</em> (c. 1600) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20The%20Pentecost%20-%20WGA10533.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="El Greco - The Pentecost - WGA10533.jpg" data-arq2="Duccio di Buoninsegna - Pentecost - WGA06739.jpg" data-cap2="Duccio di Buoninsegna, <em>Pentecostes</em> (c. 1311) · Museu da Ópera do Duomo, Siena"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Greco%20-%20The%20Pentecost%20-%20WGA10533.jpg?width=900" alt="A Vinda do Espírito Santo" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="El Greco, <em>Pentecostes</em> (c. 1600) · Museu do Prado, Madri">El Greco, <em>Pentecostes</em> (c. 1600) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20The%20Pentecost%20-%20WGA10533.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Todos ficaram cheios do Espírito Santo e começaram a falar em outras línguas.”</p>
   <div class="corpo"><p>Estavam trancados por medo. O Espírito não chega a um grupo corajoso: chega a um grupo apavorado atrás de portas fechadas, e é a chegada que produz a coragem, não o contrário.</p><p>O sinal é o das línguas. Babel havia dispersado a humanidade na incompreensão mútua; Pentecostes não restaura um idioma único, mas dá a cada um ouvir na própria língua. A unidade cristã não apaga as diferenças: atravessa-as.</p><p>Maria está no meio deles, como no Cenáculo desde o início. A mesma que concebeu pelo Espírito acompanha a Igreja que nasce pelo Espírito. Peça hoje, nominalmente, o dom de que mais precisa: sabedoria, conselho, fortaleza, temor de Deus.</p></div>
@@ -603,6 +678,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Os dons do Espírito Santo</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -611,8 +687,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Assunção de Nossa Senhora</h3>
   <p class="ref">Lucas 1, 46-49; Apocalipse 12, 1</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Tizian 041.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tizian%20041.jpg?width=900" alt="A Assunção de Nossa Senhora" loading="lazy"></div>
-    <figcaption class="legenda">Ticiano, <em>Assunção da Virgem</em> (1516-1518) · Basílica dei Frari, Veneza · <a href="https://commons.wikimedia.org/wiki/File:Tizian%20041.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Tizian 041.jpg" data-arq2="Rubens, Peter Paul - The Assumption of the Virgin - ca. 1611-1612.jpg" data-cap2="Peter Paul Rubens, <em>Assunção da Virgem</em> (c. 1611) · Catedral de Antuérpia"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tizian%20041.jpg?width=900" alt="A Assunção de Nossa Senhora" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Ticiano, <em>Assunção da Virgem</em> (1516-1518) · Basílica dei Frari, Veneza">Ticiano, <em>Assunção da Virgem</em> (1516-1518) · Basílica dei Frari, Veneza · <a href="https://commons.wikimedia.org/wiki/File:Tizian%20041.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Todas as gerações me chamarão bem-aventurada.”</p>
   <div class="corpo"><p>Aquilo que esperamos para todos já está cumprido em uma. Maria é a primeira a receber inteiramente o que a Ressurreição de Cristo prometeu ao gênero humano: não uma sobrevivência da alma, mas a pessoa toda, com o corpo, na glória.</p><p>Por isso este mistério é a resposta cristã à morte. Não uma negação nem um consolo poético, mas a afirmação de que a matéria de que somos feitos tem destino eterno.</p><p>Tradicionalmente pede-se aqui a graça de uma boa morte. Não é mórbido: é a única certeza de todo calendário, e quem a encara de frente costuma viver melhor o tempo que resta.</p></div>
@@ -624,6 +700,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">A graça de uma boa morte</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -632,8 +709,8 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <h3>A Coroação de Nossa Senhora</h3>
   <p class="ref">Apocalipse 12, 1; Lucas 1, 52</p>
   <figure class="placa">
-    <div class="moldura" data-arquivo="Diego Velázquez - The Coronation of the Virgin - WGA24439.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Vel%C3%A1zquez%20-%20The%20Coronation%20of%20the%20Virgin%20-%20WGA24439.jpg?width=900" alt="A Coroação de Nossa Senhora" loading="lazy"></div>
-    <figcaption class="legenda">Diego Velázquez, <em>A Coroação da Virgem</em> (c. 1644) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20The%20Coronation%20of%20the%20Virgin%20-%20WGA24439.jpg">ver no Commons</a></figcaption>
+    <div class="moldura" data-arquivo="Diego Velázquez - The Coronation of the Virgin - WGA24439.jpg" data-arq2="Fra Angelico - Coronation of the Virgin - WGA0627.jpg" data-cap2="Fra Angelico, <em>Coroação da Virgem</em> · Museu do Louvre, Paris"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Vel%C3%A1zquez%20-%20The%20Coronation%20of%20the%20Virgin%20-%20WGA24439.jpg?width=900" alt="A Coroação de Nossa Senhora" loading="lazy"></div>
+    <figcaption class="legenda" data-cap1="Diego Velázquez, <em>A Coroação da Virgem</em> (c. 1644) · Museu do Prado, Madri">Diego Velázquez, <em>A Coroação da Virgem</em> (c. 1644) · Museu do Prado, Madri · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20The%20Coronation%20of%20the%20Virgin%20-%20WGA24439.jpg">ver no Commons</a></figcaption>
   </figure>
   <p class="escritura">“Apareceu no céu um grande sinal: uma mulher vestida de sol, com uma coroa de doze estrelas.”</p>
   <div class="corpo"><p>A humilde de Nazaré é coroada Rainha. É o Magnificat cumprido na própria pessoa que o cantou: elevou os humildes. Nenhuma promessa do Evangelho ficou por realizar nela.</p><p>Sua realeza é de intercessão, não de poder. Ela reina como mãe — e uma mãe reina pedindo. Toda a doutrina mariana se resume nisto: nada retém para si, tudo remete ao Filho.</p><p>E o que se contempla nela é o que se espera para si. A coroa dos santos não é privilégio de uma elite espiritual: é o destino comum de quem persevera. Encerre o terço pedindo essa perseverança — não a de um dia, mas a de todos os dias que faltam.</p></div>
@@ -645,6 +722,7 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
     <div><span class="rotulo">Fruto</span><span class="valor">Perseverança e confiança filial</span></div>
     <div><span class="rotulo">Dezena</span><span class="valor">Pai-Nosso · 10 Ave-Marias · Glória · Ó meu Jesus</span></div>
   </div>
+  <button class="btn-rezar" type="button" data-rezar>Rezar a dezena contemplando a obra</button>
   <div class="contas" data-contas></div>
   <div class="dez-oracoes" data-dez></div>
 </article>
@@ -687,6 +765,20 @@ h1,h2,h3,h4{font-family:Georgia,serif;font-weight:700;color:#FFFBF2}
   <p class="voltar-topo so-leitura"><a href="#indice">↑ voltar ao índice</a></p>
 </section>
 
+</div>
+
+<div class="rezo" id="rezo">
+  <div class="rezo-topo">
+    <div class="rezo-titulo" id="rezoTitulo"></div>
+    <button class="rezo-sair" id="rezoSair">Sair</button>
+  </div>
+  <div class="rezo-palco" id="rezoPalco"><img id="rezoImg" alt=""></div>
+  <div class="rezo-legenda" id="rezoLegenda"></div>
+  <div class="rezo-base">
+    <div class="rezo-contas" id="rezoContas"></div>
+    <div class="rezo-estado" id="rezoEstado"></div>
+    <div class="rezo-fim" id="rezoFim" style="display:none"></div>
+  </div>
 </div>
 
 <div class="lupa" id="lupa"><button class="fechar" id="fecharLupa" aria-label="Fechar">×</button><img id="lupaImg" alt=""></div>
@@ -824,13 +916,113 @@ function montarImagem(art){
   }
 }
 
+/* ================= MODO ORAÇÃO ================= */
+var rezo=document.getElementById("rezo"), rezoImg=document.getElementById("rezoImg"),
+    rezoPalco=document.getElementById("rezoPalco"), rezoContas=document.getElementById("rezoContas"),
+    rezoEstado=document.getElementById("rezoEstado"), rezoFim=document.getElementById("rezoFim"),
+    rezoTitulo=document.getElementById("rezoTitulo"), rezoLegenda=document.getElementById("rezoLegenda"),
+    rezoArt=null, metadeAtual=null;
+
+function fontesDoMisterio(art){
+  var mold=art.querySelector(".moldura");
+  var leg=art.querySelector(".legenda");
+  var um={ arq:mold.dataset.arquivo, chave:"obra-"+art.id, cap:(leg&&leg.dataset.cap1)||"" };
+  var dois=null;
+  if(mold.dataset.arq2) dois={ arq:mold.dataset.arq2, chave:"obra2-"+art.id, cap:mold.dataset.cap2||"" };
+  return [um, dois];
+}
+
+function urlCommons(arq,w){
+  return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(arq)+"?width="+w;
+}
+
+/* resolve a fonte: cópia guardada > Commons; devolve também a legenda correta */
+function resolver(f){
+  return ler(f.chave).then(function(d){
+    return d ? {src:d, cap:f.cap, local:true} : {src:urlCommons(f.arq,1200), cap:f.cap, local:false};
+  }).catch(function(){ return {src:urlCommons(f.arq,1200), cap:f.cap, local:false}; });
+}
+
+function metadeDe(c){ return c>=6 ? 1 : 0; }
+
+function pintarRezo(forcar){
+  var fs=fontesDoMisterio(rezoArt);
+  var quer=metadeDe(conta);
+  if(!fs[1]) quer=0;                       /* sem segunda obra: mantém a primeira */
+  if(!forcar && quer===metadeAtual) return;
+  var alvo=fs[quer]||fs[0], reserva=fs[0];
+
+  rezoImg.classList.add("trocando");
+  resolver(alvo).then(function(r){
+    var pronta=new Image();
+    pronta.onload=function(){
+      rezoImg.src=r.src; rezoLegenda.innerHTML=r.cap;
+      rezoImg.classList.remove("trocando"); metadeAtual=quer;
+    };
+    pronta.onerror=function(){                       /* segunda falhou: volta à primeira */
+      if(alvo!==reserva){
+        resolver(reserva).then(function(r2){
+          rezoImg.src=r2.src; rezoLegenda.innerHTML=r2.cap;
+          rezoImg.classList.remove("trocando"); metadeAtual=0;
+        });
+      } else { rezoImg.classList.remove("trocando"); }
+    };
+    pronta.src=r.src;
+  });
+}
+
+function pintarContasRezo(){
+  var h='<i class="pai '+(conta>0?"rezada":"")+' '+(conta===0?"ativa":"")+'"></i>';
+  for(var i=1;i<=10;i++) h+='<i class="'+(conta>i?"rezada":"")+' '+(conta===i?"ativa":"")+'"></i>';
+  rezoContas.innerHTML=h;
+
+  if(conta===0){ rezoEstado.innerHTML="Pai-Nosso<span>toque na imagem para avançar</span>"; }
+  else if(conta<=10){ rezoEstado.innerHTML="Ave-Maria "+conta+" <span>de 10</span>"; }
+  else { rezoEstado.innerHTML="Dezena completa<span>Glória ao Pai · Ó meu Jesus</span>"; }
+
+  if(conta>10){
+    rezoFim.style.display="flex";
+    rezoFim.innerHTML='<button class="secundario" type="button" id="rezoDeNovo">Repetir</button>'
+      +'<button type="button" id="rezoProx">Próximo mistério</button>';
+    document.getElementById("rezoDeNovo").onclick=function(e){ e.stopPropagation(); conta=0; pintarContasRezo(); pintarRezo(false); };
+    document.getElementById("rezoProx").onclick=function(e){
+      e.stopPropagation();
+      if(etapa>=6){ fecharRezo(); return; }
+      etapa++; conta=0; render();
+      if(etapa>=1&&etapa<=5){ abrirRezo(mistérios[coroa][etapa-1]); } else { fecharRezo(); }
+    };
+  } else { rezoFim.style.display="none"; rezoFim.innerHTML=""; }
+}
+
+function abrirRezo(art){
+  rezoArt=art; metadeAtual=null; conta=0;
+  rezoTitulo.textContent=art.querySelector("h3").textContent;
+  rezo.classList.add("aberto");
+  document.body.style.overflow="hidden";
+  pintarContasRezo(); pintarRezo(true);
+}
+function fecharRezo(){
+  rezo.classList.remove("aberto");
+  document.body.style.overflow="";
+  if(rezoArt) montarContas(rezoArt);
+}
+rezoPalco.onclick=function(){ conta = conta>10?0:conta+1; pintarContasRezo(); pintarRezo(false); };
+document.getElementById("rezoSair").onclick=fecharRezo;
+document.addEventListener("keydown",function(e){
+  if(!rezo.classList.contains("aberto"))return;
+  if(e.key==="Escape") fecharRezo();
+  if(e.key===" "||e.key==="ArrowRight"){ e.preventDefault(); rezoPalco.onclick(); }
+});
+
 function render(){
   [].forEach.call(document.querySelectorAll(".mist.ativo,.etapa.ativo"),function(e){e.classList.remove("ativo")});
   var atual=null;
   if(etapa===0){ abertura.classList.add("ativo"); atual=abertura; }
   else if(etapa===6){ encerramento.classList.add("ativo"); atual=encerramento; }
   else { atual=mistérios[coroa][etapa-1]; atual.classList.add("ativo");
-         montarContas(atual); montarOracoes(atual); try{montarImagem(atual)}catch(e){} }
+         montarContas(atual); montarOracoes(atual); try{montarImagem(atual)}catch(e){}
+         var br=atual.querySelector("[data-rezar]");
+         if(br) br.onclick=function(){ abrirRezo(atual); }; }
 
   [].forEach.call(seletor.children,function(b){ b.setAttribute("aria-pressed", b.dataset.k===coroa); });
   document.getElementById("diaLinha").textContent =

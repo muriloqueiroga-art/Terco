@@ -1,5 +1,5 @@
 /* Terço Diário — guarda o aplicativo e as obras para uso sem internet */
-const CAIXA = "terco-v1";
+const CAIXA = "terco-v2";
 const BASE = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icone-180.png", "./icone-192.png", "./icone-512.png"
